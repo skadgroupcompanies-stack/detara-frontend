@@ -2,17 +2,58 @@
 
 @theme inline {
   --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-figtree), system-ui, sans-serif;
-  --color-cream: #f8f6f1;
-  --color-sand: #f2eee5;
-  --color-line: #e2dccd;
-  --color-ink: #1d1d1b;
-  --color-muted: #77736b;
-  --color-forest: #285445;
+  --font-sans: var(--font-tenor), system-ui, sans-serif;
+
+  --color-cream: #f9f7f4;
+  --color-sand: #efeae2;
+  --color-line: #d8d1c7;
+  --color-ink: #1a1918;
+  --color-muted: #5c5852;
+  --color-forest: #3d5a45;
 }
 
-html { scroll-behavior: smooth; }
-body { background: #fff; color: var(--color-ink); }
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+  }
 
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    letter-spacing: 0.01em;
+    font-synthesis-weight: none;
+  }
+}
+
+/* main headings use Cormorant Garamond; small titles stay in Tenor Sans */
+h1,
+h2 {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 7rem;
+  }
+}
+
+@media (min-width: 1360px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
