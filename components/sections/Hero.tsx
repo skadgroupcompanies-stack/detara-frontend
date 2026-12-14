@@ -34,7 +34,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/50" />
       <div className="absolute inset-x-0 bottom-16 px-4 text-center text-white md:bottom-20">
         <h1 className="mx-auto max-w-2xl text-3xl uppercase leading-none tracking-[0.08em] md:text-[50px]">European Diamond Jewellery</h1>
-        <Link href="#rings" className="mt-5 inline-flex items-center gap-4 border border-white bg-black/30 px-10 py-3 text-xl transition hover:bg-white hover:text-ink md:text-2xl">
+        <Link href="/collections/jewellery" className="mt-5 inline-flex items-center gap-4 border border-white bg-black/30 px-10 py-3 text-xl transition hover:bg-white hover:text-ink md:text-2xl">
           Shop Now <Icon name="arrowRight" className="size-5" />
         </Link>
       </div>

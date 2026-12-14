@@ -17,17 +17,17 @@ export default function OfferBanner() {
       </div>
 
       {/* text block */}
-      <div className="relative flex flex-col items-center px-6 py-10 text-center lg:absolute lg:inset-y-0 lg:left-[7.5%] lg:w-[41%] lg:justify-center lg:p-0">
+      <div className="relative flex flex-col items-center px-4 py-10 text-center sm:px-6 lg:absolute lg:inset-y-0 lg:left-[7.5%] lg:w-[41%] lg:justify-center lg:p-0">
         <p className="flex w-full items-center gap-[1.6vw] text-xs uppercase tracking-[0.25em] before:h-px before:flex-1 before:bg-ink/20 after:h-px after:flex-1 after:bg-ink/20 lg:text-[clamp(11px,1vw,15px)]">
           Limited Time Offer
         </p>
 
         <h2 className="mt-4 font-serif text-4xl leading-[1.05] lg:mt-[1.8vw] lg:text-[clamp(32px,4.6vw,68px)]">
           Elevate Your Elegance
-          <span className="block text-3xl italic lg:text-[clamp(26px,3.5vw,52px)]">with Exclusive Offer</span>
+          <span className="block text-3xl lg:text-[clamp(26px,3.5vw,52px)]">with Exclusive Offer</span>
         </h2>
 
-        <div className="mt-6 flex items-center gap-8 lg:mt-[1.6vw] lg:gap-[3.2vw]">
+        <div className="mt-6 flex items-center gap-4 sm:gap-8 lg:mt-[1.6vw] lg:gap-[3.2vw]">
           <div className="uppercase">
             <p className="text-xs tracking-[0.25em] lg:text-[clamp(11px,1vw,15px)]">Up to</p>
             <p className="font-serif text-5xl leading-none lg:text-[clamp(38px,5.2vw,76px)]">
@@ -48,7 +48,7 @@ export default function OfferBanner() {
 
         <Link
           href="#"
-          className="mt-8 inline-flex items-center gap-4 bg-[#ddd5c9] px-12 py-3 font-serif text-xl transition-colors hover:bg-[#d0c6b7] lg:mt-[2.4vw] lg:px-[3.6vw] lg:py-[0.9vw] lg:text-[clamp(14px,1.3vw,19px)]"
+          className="mt-8 inline-flex items-center gap-4 bg-[#ddd5c9] px-8 py-3 font-serif text-lg transition-colors hover:bg-[#d0c6b7] sm:px-12 sm:text-xl lg:mt-[2.4vw] lg:px-[3.6vw] lg:py-[0.9vw] lg:text-[clamp(14px,1.3vw,19px)]"
         >
           Shop The Offer <Icon name="arrowRight" className="size-5 lg:size-[1.2em]" />
         </Link>

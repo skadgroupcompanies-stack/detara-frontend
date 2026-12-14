@@ -140,11 +140,141 @@ export const megaMenus: Record<string, MegaMenu> = {
   },
 };
 
-export const categories = [
-  { title: "Necklaces", image: "/images/necklace.webp" },
-  { title: "Bracelets", image: "/images/bracelet.webp" },
-  { title: "Men’s Jewellery", image: "/images/mens.webp" },
-  { title: "Kiss Collection", image: "/images/kiss.webp" },
-  { title: "Custom Jewellery", image: "/images/custom.webp" },
-  { title: "Gemstone Jewellery", image: "/images/gemstone.webp" },
+export type CollectionCard = {
+  title: string;
+  image: string;
+  alt: string;
+  cover?: boolean;
+};
+
+export type CollectionTab = {
+  id: string;
+  label: string;
+  featured: {
+    image: string;
+    alt: string;
+    eyebrow: string;
+    title: string;
+    italicTitle: string;
+    description: string;
+    cta: string;
+  };
+  cards: [CollectionCard, CollectionCard, CollectionCard, CollectionCard];
+};
+
+export const collectionTabs: CollectionTab[] = [
+  {
+    id: "rings",
+    label: "Rings",
+    featured: {
+      image: "/images/collection-rings.webp",
+      alt: "Hand holding a gold pear-shaped diamond engagement ring",
+      eyebrow: "The Ring Edit",
+      title: "Rings for",
+      italicTitle: "Every Story",
+      description: "From timeless solitaires to modern icons, find the ring that feels uniquely yours.",
+      cta: "Explore Rings",
+    },
+    cards: [
+      { title: "The Solitaire", image: "/images/ring-1.webp", alt: "White gold solitaire pavé diamond ring" },
+      { title: "The Eternity", image: "/images/ring-3.webp", alt: "Yellow gold emerald-cut diamond eternity band" },
+      { title: "The Pear", image: "/images/engagement-ring.webp", alt: "Yellow gold pear diamond engagement ring" },
+      { title: "The Classic", image: "/images/ring-2.webp", alt: "Yellow gold channel-set diamond band ring" },
+    ],
+  },
+  {
+    id: "earrings",
+    label: "Earrings",
+    featured: {
+      image: "/images/collection-earrings.webp",
+      alt: "Model wearing gold diamond huggie earrings",
+      eyebrow: "The Earring Edit",
+      title: "Earrings for",
+      italicTitle: "Every Moment",
+      description: "Effortless diamond studs and sculpted huggies crafted for everyday radiance.",
+      cta: "Explore Earrings",
+    },
+    cards: [
+      { title: "The Baguette", image: "/images/earring-1.webp", alt: "Yellow gold baguette diamond huggie earrings" },
+      { title: "The Pavé Huggie", image: "/images/earring-2.webp", alt: "White gold pavé diamond huggie earrings" },
+      { title: "The Classic Stud", image: "/images/stud-earrings.webp", alt: "White gold round diamond stud earrings" },
+      { title: "The Halo", image: "/images/earring-gem.webp", alt: "Yellow gold halo diamond stud earrings" },
+    ],
+  },
+  {
+    id: "necklaces",
+    label: "Necklaces",
+    featured: {
+      image: "/images/collection-necklace.webp",
+      alt: "Model wearing a diamond tennis necklace",
+      eyebrow: "The Necklace Edit",
+      title: "Necklaces for",
+      italicTitle: "Every Layer",
+      description: "Luminous tennis lines and delicate gemstone pendants designed to rest close to the heart.",
+      cta: "Explore Necklaces",
+    },
+    cards: [
+      { title: "The Tennis", image: "/images/necklace.webp", alt: "White gold diamond tennis necklace" },
+      { title: "The Aquamarine", image: "/images/gemstone.webp", alt: "Aquamarine and diamond drop pendant earrings" },
+      { title: "The Gemstone", image: "/images/menu-gemstone-pendants.webp", alt: "Gold emerald and sapphire gemstone pendants", cover: true },
+      { title: "The Diamond Line", image: "/images/menu-tennis-necklaces.webp", alt: "Diamond line necklace detail", cover: true },
+    ],
+  },
+  {
+    id: "bracelets",
+    label: "Bracelets",
+    featured: {
+      image: "/images/bracelet.png",
+      alt: "Wrist wearing a diamond tennis bracelet",
+      eyebrow: "The Bracelet Edit",
+      title: "Bracelets for",
+      italicTitle: "Every Gesture",
+      description: "Fluid diamond tennis bracelets and fine chains made to stack or shine solo.",
+      cta: "Explore Bracelets",
+    },
+    cards: [
+      { title: "The Tennis", image: "/images/bracelet.webp", alt: "White gold diamond tennis bracelet" },
+      { title: "The Bezel Chain", image: "/images/menu-chain-bracelets.webp", alt: "Gold bezel diamond chain bracelet", cover: true },
+      { title: "The Line Bracelet", image: "/images/menu-tennis-bracelets.webp", alt: "Diamond tennis bracelet worn on wrist", cover: true },
+      { title: "The Curb Chain", image: "/images/mens.webp", alt: "Yellow gold curb chain and signet" },
+    ],
+  },
+  {
+    id: "mens-collection",
+    label: "Men’s Collection",
+    featured: {
+      image: "/images/man-collection.webp",
+      alt: "Bespoke men's ring sketch, diamonds, and sizing tools",
+      eyebrow: "The Men’s Edit",
+      title: "Crafted for",
+      italicTitle: "Modern Style",
+      description: "Architectural signet rings, brushed platinum bands, and bold gold chains.",
+      cta: "Explore Men’s",
+    },
+    cards: [
+      { title: "The Signet", image: "/images/mens.webp", alt: "Yellow gold onyx signet ring and curb chain" },
+      { title: "The Baguette Band", image: "/images/ring-mens.webp", alt: "Brushed white gold black diamond men's band" },
+      { title: "The Channel Band", image: "/images/ring-2.webp", alt: "Yellow gold channel-set diamond band" },
+      { title: "The Tennis Line", image: "/images/bracelet.webp", alt: "White gold diamond tennis bracelet" },
+    ],
+  },
+  {
+    id: "kiss-collection",
+    label: "Kiss Collection",
+    featured: {
+      image: "/images/collection-kiss.webp",
+      alt: "Kiss Collection diamond band resting on silk fabric",
+      eyebrow: "The Kiss Edit",
+      title: "Icons of",
+      italicTitle: "Modern Love",
+      description: "Signature marquise and round diamond silhouettes celebrating connection.",
+      cta: "Explore Kiss Collection",
+    },
+    cards: [
+      { title: "The Signature", image: "/images/kiss.webp", alt: "Kiss Collection marquise and round diamond ring" },
+      { title: "The Double Band", image: "/images/menu-kiss-bands.webp", alt: "Hand wearing Kiss Collection stacked diamond bands", cover: true },
+      { title: "The Emerald", image: "/images/menu-eternity-rings.webp", alt: "Yellow gold eternity band on stone", cover: true },
+      { title: "The Solitaire", image: "/images/ring-1.webp", alt: "White gold solitaire pavé diamond ring" },
+    ],
+  },
 ];

@@ -14,16 +14,16 @@ const reports = [
 
 export default function Verification() {
   return (
-    <section className="grid gap-8 border-b-2 border-line px-4 py-[50px] md:px-[71px] lg:grid-cols-2">
+    <section className="grid gap-8 border-b-2 border-line px-4 py-[50px] md:px-12 lg:grid-cols-2 xl:px-[71px]">
       <div className="space-y-5 py-7">
         <h2 className="font-serif text-3xl leading-[1.05] tracking-[-1px] sm:text-4xl md:text-[54px]">INDEPENDENT DIAMOND VERIFICATION</h2>
         <p className="leading-[26px] text-muted">
           Because our jewellery is made to order, the specific diamond is sourced after your order is confirmed. Where applicable, your diamond will be accompanied by an independent grading report from a recognised laboratory such as IGI or GIA.
         </p>
         <p className="leading-[26px] text-muted">Your diamond report number can be independently verified through the grading laboratory.</p>
-        <div className="flex flex-wrap justify-center gap-14 pt-8">
+        <div className="flex flex-wrap justify-center gap-4 pt-6 sm:gap-8 lg:justify-start xl:gap-14 xl:pt-8">
           {reports.map(([label, href]) => (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="flex h-[50px] w-[223px] items-center justify-center gap-2.5 rounded-sm bg-ink text-[13px] text-cream">
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="flex h-[50px] w-full items-center justify-center gap-2.5 rounded-sm bg-ink text-[13px] text-cream sm:w-[223px]">
               {label} <Icon name="external" className="size-5" />
             </a>
           ))}

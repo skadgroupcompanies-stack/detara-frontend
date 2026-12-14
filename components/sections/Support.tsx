@@ -49,16 +49,16 @@ const contacts = [
   { icon: <Clock />, label: "Support Hours", value: "Monday–Friday, 9:00 AM – 6:00 PM UK Time", tone: "bg-white text-ink" },
 ];
 
-const button = "flex h-[50px] items-center gap-2.5 rounded-sm border-2 border-line px-6 text-[13px]";
+const button = "flex h-[50px] w-full items-center justify-center gap-2.5 rounded-sm border-2 border-line px-6 text-[13px] sm:w-auto";
 
 export default function Support() {
   return (
-    <section className="grid items-center gap-10 border-b-2 border-line px-4 py-[50px] md:px-[63px] lg:grid-cols-2">
+    <section className="grid items-center gap-10 border-b-2 border-line px-4 py-[50px] md:px-12 lg:grid-cols-2 xl:px-[63px]">
       <div className="space-y-2">
         <p className="uppercase tracking-[2.5px] text-muted">Human Support</p>
-        <h2 className="max-w-[580px] font-serif text-4xl leading-[1.15] tracking-[-1px] md:text-5xl">Questions about your diamond or jewellery?</h2>
+        <h2 className="max-w-[580px] font-serif text-3xl leading-[1.15] tracking-[-1px] sm:text-4xl md:text-5xl">Questions about your diamond or jewellery?</h2>
         <p className="text-sm">Speak with the DETARA team before placing your order.</p>
-        <div className="flex flex-wrap gap-5 pt-2">
+        <div className="flex flex-wrap gap-3 pt-2 sm:gap-5">
           <a href="https://wa.me/442046148575" target="_blank" rel="noopener noreferrer" className={`${button} bg-ink text-cream`}>
             <WhatsApp className="size-5" /> WHATSAPP <ArrowUpRight />
           </a>
@@ -70,11 +70,11 @@ export default function Support() {
 
       <ul className="space-y-2.5">
         {contacts.map(({ icon, label, value, tone }) => (
-          <li key={label} className="flex items-center gap-4 border-2 border-line bg-white p-5">
+          <li key={label} className="flex items-center gap-4 border-2 border-line bg-white p-4 sm:p-5">
             <span className={`grid size-10 shrink-0 place-items-center rounded-full border border-line ${tone}`}>{icon}</span>
-            <div>
+            <div className="min-w-0">
               <p className="text-[10px] uppercase tracking-[2.1px] text-muted">{label}</p>
-              <p className="mt-1 text-sm">{value}</p>
+              <p className="mt-1 break-words text-sm">{value}</p>
             </div>
           </li>
         ))}

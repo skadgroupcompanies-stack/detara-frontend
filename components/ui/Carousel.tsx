@@ -44,10 +44,10 @@ export default function Carousel({
       </div>
       {arrows && (
         <>
-          <button onClick={() => move(-1)} disabled={atStart} aria-label="Previous" className={`${button} left-1 lg:-left-7`}>
+          <button type="button" onClick={() => move(-1)} disabled={atStart} aria-label="Previous" className={`${button} left-2 md:left-4`}>
             <Icon name="arrowLeft" />
           </button>
-          <button onClick={() => move(1)} disabled={atEnd} aria-label="Next" className={`${button} right-2`}>
+          <button type="button" onClick={() => move(1)} disabled={atEnd} aria-label="Next" className={`${button} right-2 md:right-4`}>
             <Icon name="arrowRight" />
           </button>
         </>

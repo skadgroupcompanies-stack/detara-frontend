@@ -23,6 +23,7 @@
     color: var(--color-ink);
     letter-spacing: 0.01em;
     font-synthesis-weight: none;
+    overflow-x: clip;
   }
 }
 
@@ -56,4 +57,115 @@ h2 {
   html {
     scroll-behavior: auto;
   }
+
+  .nf-fade-up,
+  .nf-line-reveal,
+  .nf-float,
+  .nf-orbit,
+  .nf-sparkle {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@keyframes nfFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nfLineReveal {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nfFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes nfOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes nfSparkle {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+.nf-fade-up {
+  opacity: 0;
+  animation: nfFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nf-line-reveal {
+  opacity: 0;
+  transform-origin: center;
+  animation: nfLineReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nf-float {
+  animation: nfFloat 6.5s ease-in-out infinite;
+}
+
+.nf-orbit {
+  animation: nfOrbit 48s linear infinite;
+}
+
+.nf-sparkle {
+  transform-origin: center;
+  animation: nfSparkle 4.2s ease-in-out infinite;
+}
+
+.range-slider-thumb::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  pointer-events: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--color-ink);
+  cursor: pointer;
+}
+
+.range-slider-thumb::-moz-range-thumb {
+  pointer-events: auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--color-ink);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--color-ink);
+  cursor: pointer;
 }

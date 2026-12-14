@@ -15,17 +15,17 @@ const promises: [IconName, string, string][] = [
 
 export default function PromiseSection() {
   return (
-    <section className="border-b border-line px-4 pb-[50px] text-center md:px-[90px]">
-      <div className="py-12">
-        <p className="uppercase tracking-[2.5px] text-muted">Service</p>
-        <h2 className="mt-3 font-serif text-4xl tracking-[-1.1px] md:text-[54px]">Our Promise To You</h2>
+    <section className="border-b border-line px-4 pb-10 text-center sm:pb-[50px] md:px-12 xl:px-[90px]">
+      <div className="py-8 sm:py-12">
+        <p className="text-xs uppercase tracking-[2.5px] text-muted sm:text-sm">Service</p>
+        <h2 className="mt-2 font-serif text-3xl tracking-[-1.1px] sm:mt-3 sm:text-4xl md:text-[54px]">Our Promise To You</h2>
       </div>
-      <ul className="mx-auto grid max-w-[1260px] grid-cols-2 border-l-2 border-t-2 border-line lg:grid-cols-5">
+      <ul className="mx-auto grid max-w-[1260px] grid-cols-2 border-l border-t border-line lg:grid-cols-5">
         {promises.map(([icon, title, text]) => (
-          <li key={title} className="flex min-h-[140px] flex-col items-center border-b-2 border-r-2 border-line bg-white px-3 py-6">
-            <Icon name={icon} className="mb-3 size-7" />
-            <h3 className="tracking-[0.3px]">{title}</h3>
-            <p className="text-sm text-muted">{text}</p>
+          <li key={title} className="flex min-h-[108px] flex-col items-center justify-center border-b border-r border-line bg-white px-2.5 py-4 sm:min-h-[140px] sm:px-4 sm:py-6">
+            <Icon name={icon} className="mb-2 size-6 sm:mb-3 sm:size-7" />
+            <h3 className="text-[13px] leading-snug tracking-[0.2px] sm:text-base sm:tracking-[0.3px]">{title}</h3>
+            <p className="mt-0.5 text-[11px] leading-snug text-muted sm:mt-1 sm:text-sm">{text}</p>
           </li>
         ))}
       </ul>
