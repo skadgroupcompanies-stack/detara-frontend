@@ -1,42 +1,52 @@
 import Icon, { type IconName } from "@/components/ui/Icon";
 
 const cards: [IconName, string, string][] = [
-  ["ring", "Made to Order", "Your specific diamond is sourced after order confirmation to match the selected specifications."],
-  ["report", "IGI or GIA Grading", "Where applicable, the relevant IGI or GIA report details will be provided once the diamond has been allocated to your order."],
-  ["verify", "Independently Verifiable", "Every grading report number can be verified directly through the issuing laboratory's official website."],
-  ["info", "Natural Diamond Note", "Natural diamonds are individually sourced, so final characteristics and pricing may vary according to the selected stone's specifications."],
+  ["report", "IGI & GIA Dossier", "Official laboratory report included."],
+  ["verify", "Laser Inscription", "Girdle number matches your report."],
+  ["ring", "Made to Order", "Individually sourced after confirmation."],
 ];
 
 const reports = [
-  ["VERIFY AN IGI REPORT", "https://www.igi.org/verify-your-report/"],
-  ["VERIFY A GIA REPORT", "https://www.gia.edu/report-check-landing"],
+  ["Verify IGI", "https://www.igi.org/verify-your-report/"],
+  ["Verify GIA", "https://www.gia.edu/report-check-landing"],
 ];
 
 export default function Verification() {
   return (
-    <section className="grid gap-8 border-b-2 border-line px-4 py-[50px] md:px-12 lg:grid-cols-2 xl:px-[71px]">
-      <div className="space-y-5 py-7">
-        <h2 className="font-serif text-3xl leading-[1.05] tracking-[-1px] sm:text-4xl md:text-[54px]">INDEPENDENT DIAMOND VERIFICATION</h2>
-        <p className="leading-[26px] text-muted">
-          Because our jewellery is made to order, the specific diamond is sourced after your order is confirmed. Where applicable, your diamond will be accompanied by an independent grading report from a recognised laboratory such as IGI or GIA.
+    <section className="grid items-center gap-8 border-b border-line px-4 py-12 sm:py-16 md:px-12 lg:grid-cols-2 xl:px-[71px]">
+      <div className="space-y-4 text-center lg:text-left">
+        <p className="text-[11px] uppercase tracking-[2.5px] text-muted sm:text-xs">
+          Certification
         </p>
-        <p className="leading-[26px] text-muted">Your diamond report number can be independently verified through the grading laboratory.</p>
-        <div className="flex flex-wrap justify-center gap-4 pt-6 sm:gap-8 lg:justify-start xl:gap-14 xl:pt-8">
+        <h2 className="font-serif text-3xl uppercase leading-[1.08] tracking-[-0.5px] sm:text-4xl md:text-[50px]">
+          Diamond Verification
+        </h2>
+        <p className="mx-auto max-w-lg text-sm leading-relaxed text-muted lg:mx-0">
+          Every centre stone is accompanied by an independent IGI or GIA report verifiable online.
+        </p>
+        <div className="grid grid-cols-2 gap-3 pt-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-4 lg:justify-start">
           {reports.map(([label, href]) => (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="flex h-[50px] w-full items-center justify-center gap-2.5 rounded-sm bg-ink text-[13px] text-cream sm:w-[223px]">
-              {label} <Icon name="external" className="size-5" />
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex h-12 items-center justify-center gap-2 bg-ink px-5 text-xs uppercase tracking-[1.4px] text-cream transition-colors hover:bg-ink/85 sm:min-w-[180px]"
+            >
+              <span>{label}</span>
+              <Icon name="external" className="size-4" />
             </a>
           ))}
         </div>
       </div>
 
-      <ul className="space-y-6">
+      <ul className="space-y-3">
         {cards.map(([icon, title, text]) => (
-          <li key={title} className="flex items-start gap-5 border border-ink/10 bg-white p-6">
-            <Icon name={icon} />
+          <li key={title} className="flex items-center gap-4 border border-line bg-white p-4 sm:p-5">
+            <Icon name={icon} className="size-6" />
             <div>
-              <h3>{title}</h3>
-              <p className="mt-1.5 text-xs leading-[21.6px] text-muted">{text}</p>
+              <h3 className="text-sm text-ink sm:text-base">{title}</h3>
+              <p className="mt-0.5 text-xs text-muted">{text}</p>
             </div>
           </li>
         ))}

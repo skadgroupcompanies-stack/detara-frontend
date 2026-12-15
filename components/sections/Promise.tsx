@@ -1,31 +1,34 @@
 import Icon, { type IconName } from "@/components/ui/Icon";
 
-const promises: [IconName, string, string][] = [
-  ["diamond", "Certified Diamonds", "IGI & GIA certified"],
-  ["lock", "Secure Checkout", "Encrypted payment"],
-  ["shield", "Insured Shipping", "Fully insured delivery"],
-  ["globe", "Worldwide Delivery", "Ship to any country"],
-  ["returns", "Easy Returns", "Hassle-free process"],
-  ["lifetime", "Lifetime Service", "Complimentary care"],
-  ["warranty", "Jewellery Warranty", "Craftsmanship covered"],
-  ["care", "Jewellery Care", "Expert guidance"],
-  ["custom", "Custom Jewellery", "Bespoke designs"],
-  ["concierge", "Concierge Support", "Personal assistance"],
+const promises: [IconName, string][] = [
+  ["diamond", "IGI & GIA Certified"],
+  ["shield", "Insured Shipping"],
+  ["returns", "14-Day Returns"],
+  ["warranty", "2-Year Warranty"],
+  ["custom", "Made to Order"],
+  ["concierge", "Concierge Support"],
 ];
 
 export default function PromiseSection() {
   return (
-    <section className="border-b border-line px-4 pb-10 text-center sm:pb-[50px] md:px-12 xl:px-[90px]">
-      <div className="py-8 sm:py-12">
-        <p className="text-xs uppercase tracking-[2.5px] text-muted sm:text-sm">Service</p>
-        <h2 className="mt-2 font-serif text-3xl tracking-[-1.1px] sm:mt-3 sm:text-4xl md:text-[54px]">Our Promise To You</h2>
+    <section className="border-b border-line px-4 py-12 text-center sm:py-16 md:px-12 xl:px-[90px]">
+      <div className="pb-7 sm:pb-10">
+        <p className="text-[11px] uppercase tracking-[2.5px] text-muted sm:text-xs">Service</p>
+        <h2 className="mt-2 font-serif text-3xl tracking-[-0.5px] sm:mt-3 sm:text-4xl md:text-[50px]">
+          Our Promise To You
+        </h2>
       </div>
-      <ul className="mx-auto grid max-w-[1260px] grid-cols-2 border-l border-t border-line lg:grid-cols-5">
-        {promises.map(([icon, title, text]) => (
-          <li key={title} className="flex min-h-[108px] flex-col items-center justify-center border-b border-r border-line bg-white px-2.5 py-4 sm:min-h-[140px] sm:px-4 sm:py-6">
-            <Icon name={icon} className="mb-2 size-6 sm:mb-3 sm:size-7" />
-            <h3 className="text-[13px] leading-snug tracking-[0.2px] sm:text-base sm:tracking-[0.3px]">{title}</h3>
-            <p className="mt-0.5 text-[11px] leading-snug text-muted sm:mt-1 sm:text-sm">{text}</p>
+
+      <ul className="mx-auto grid max-w-[1260px] grid-cols-2 border-l border-t border-line sm:grid-cols-3 lg:grid-cols-6">
+        {promises.map(([icon, title]) => (
+          <li
+            key={title}
+            className="flex min-h-[100px] flex-col items-center justify-center border-b border-r border-line bg-white px-3 py-5 sm:min-h-[128px] sm:px-4"
+          >
+            <Icon name={icon} className="mb-2.5 size-6" />
+            <h3 className="text-xs leading-snug tracking-[0.4px] text-ink sm:text-sm">
+              {title}
+            </h3>
           </li>
         ))}
       </ul>

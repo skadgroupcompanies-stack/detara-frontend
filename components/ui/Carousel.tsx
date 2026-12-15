@@ -35,7 +35,7 @@ export default function Carousel({
     track.current?.scrollBy({ left: dir * track.current.clientWidth * 0.7, behavior: "smooth" });
 
   const button =
-    "absolute top-1/2 z-10 grid size-12 -translate-y-1/2 place-items-center rounded-full border border-line bg-cream transition hover:bg-white disabled:pointer-events-none disabled:opacity-30 md:size-[58px]";
+    "absolute top-1/2 z-10 hidden size-12 -translate-y-1/2 place-items-center rounded-full border border-line bg-cream transition hover:bg-white disabled:pointer-events-none disabled:opacity-30 sm:grid md:size-[58px]";
 
   return (
     <div className="relative min-w-0">
@@ -45,7 +45,7 @@ export default function Carousel({
       {arrows && (
         <>
           <button type="button" onClick={() => move(-1)} disabled={atStart} aria-label="Previous" className={`${button} left-2 md:left-4`}>
-            <Icon name="arrowLeft" />
+             <Icon name="arrowLeft" />
           </button>
           <button type="button" onClick={() => move(1)} disabled={atEnd} aria-label="Next" className={`${button} right-2 md:right-4`}>
             <Icon name="arrowRight" />

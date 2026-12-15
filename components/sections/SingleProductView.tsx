@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
@@ -17,6 +16,7 @@ import {
   Truck,
 } from "lucide-react";
 import ProductCard from "@/components/ui/ProductCard";
+import SkeletonImage from "@/components/ui/SkeletonImage";
 import {
   CARAT_MULTIPLIER,
   METAL_OPTIONS,
@@ -132,7 +132,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
                     key={`${src}-${idx}`}
                     className="relative aspect-square overflow-hidden bg-white"
                   >
-                    <Image
+                    <SkeletonImage
                       src={src}
                       alt={`${product.name} view ${idx + 1}`}
                       fill
@@ -524,7 +524,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
                   className="group block w-[156px] shrink-0 sm:w-[190px] lg:w-auto"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden border border-line bg-white transition-colors group-hover:border-ink/60">
-                    <Image
+                    <SkeletonImage
                       src={col.image}
                       alt={col.label}
                       fill

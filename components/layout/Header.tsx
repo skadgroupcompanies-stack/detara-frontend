@@ -85,11 +85,11 @@ export default function Header() {
         }}
         className={`fixed inset-x-0 top-0 z-50 px-4 transition-colors duration-300 md:px-7 ${
           solid ? "border-b border-line bg-cream text-ink" : "bg-transparent text-white"
-        }`}
+        } ${scrolled ? "py-3" : "py-3 lg:pb-0 lg:pt-7"}`}
       >
         <div className="relative">
-          <div className={`grid grid-cols-[1fr_auto_1fr] ${scrolled ? "items-center" : "items-start"}`}>
-          <div className="flex h-8 items-center gap-2.5 sm:gap-4 md:gap-5">
+          <div className={`grid grid-cols-[1fr_auto_1fr] items-center ${scrolled ? "" : "lg:items-start"}`}>
+          <div className="flex h-8 items-center gap-2 sm:gap-4 md:gap-5">
             <button
               className="lg:hidden"
               onClick={() => {
@@ -169,7 +169,7 @@ export default function Header() {
           <Link
             href="/"
             aria-label="DETARA home"
-            className={`relative block h-8 w-24 sm:w-36 lg:h-14 lg:w-64 ${scrolled ? "invisible lg:h-8" : "lg:mt-2.5"}`}
+            className={`relative block h-8 w-24 sm:w-36 lg:h-14 lg:w-64 ${scrolled ? "lg:invisible lg:h-8" : "lg:mt-2.5"}`}
           >
             <Image
               src="/images/logo-black.svg"

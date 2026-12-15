@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-tenor), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
   --color-cream: #f9f7f4;
   --color-sand: #efeae2;
@@ -27,10 +27,10 @@
   }
 }
 
-/* main headings use Cormorant Garamond; small titles stay in Tenor Sans */
+/* headings and hero use Instrument Sans; body uses DM Sans */
 h1,
 h2 {
-  font-family: var(--font-cormorant), Georgia, serif;
+  font-family: var(--font-instrument-sans), system-ui, sans-serif;
 }
 
 @media (min-width: 1024px) {
@@ -62,8 +62,16 @@ h2 {
   .nf-line-reveal,
   .nf-float,
   .nf-orbit,
-  .nf-sparkle {
+  .nf-sparkle,
+  .skeleton {
     animation: none !important;
+  }
+
+  .nf-fade-up,
+  .nf-line-reveal,
+  .nf-float,
+  .nf-orbit,
+  .nf-sparkle {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -144,6 +152,21 @@ h2 {
 .nf-sparkle {
   transform-origin: center;
   animation: nfSparkle 4.2s ease-in-out infinite;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #efeae2 25%, #f7f4ef 50%, #efeae2 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.6s ease-in-out infinite;
 }
 
 .range-slider-thumb::-webkit-slider-thumb {

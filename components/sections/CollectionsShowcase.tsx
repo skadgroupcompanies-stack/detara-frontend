@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { collectionTabs } from "@/data/home";
 import Icon from "@/components/ui/Icon";
+import SkeletonImage from "@/components/ui/SkeletonImage";
 
 export default function CollectionsShowcase() {
   const [activeId, setActiveId] = useState(collectionTabs[0].id);
@@ -51,14 +51,14 @@ export default function CollectionsShowcase() {
         <div
           role="tabpanel"
           aria-label={current.label}
-          className="mt-5 grid gap-4 sm:mt-7 md:mt-9 md:gap-5 lg:grid-cols-[1.42fr_1fr]"
+          className="mt-4 grid gap-3 sm:mt-7 sm:gap-4 md:mt-9 md:gap-5 lg:grid-cols-[1.42fr_1fr]"
         >
           <Link
             href={`/collections/${current.id}`}
-            className="group relative flex flex-col overflow-hidden rounded-[8px] border border-line/60 bg-[#f4f1ea] md:aspect-[16/10] md:flex-row md:items-end md:border-0 md:bg-sand lg:col-start-1 lg:row-start-1 lg:aspect-auto lg:h-full"
+            className="group relative flex flex-col overflow-hidden rounded-[6px] border border-line/60 bg-[#f4f1ea] md:aspect-[16/10] md:flex-row md:items-end md:rounded-[8px] md:border-0 md:bg-sand lg:col-start-1 lg:row-start-1 lg:aspect-auto lg:h-full"
           >
-            <div className="relative aspect-[4/3] w-full shrink-0 md:absolute md:inset-0 md:aspect-auto md:h-full">
-              <Image
+            <div className="relative aspect-[16/10] w-full shrink-0 md:absolute md:inset-0 md:aspect-auto md:h-full">
+              <SkeletonImage
                 src={current.featured.image}
                 alt={current.featured.alt}
                 fill
@@ -67,18 +67,18 @@ export default function CollectionsShowcase() {
               />
             </div>
 
-            <div className="relative z-10 p-5 text-ink md:max-w-md md:p-8 md:text-white xl:p-11">
-              <p className="inline-flex items-center gap-3 text-[11px] uppercase tracking-[2.4px] text-muted before:h-px before:w-7 before:bg-ink/40 sm:tracking-[2.8px] md:text-white/85 md:before:bg-white/60">
+            <div className="relative z-10 p-4 text-ink sm:p-5 md:max-w-md md:p-8 md:text-white xl:p-11">
+              <p className="inline-flex items-center gap-2.5 text-[10px] uppercase tracking-[2px] text-muted before:h-px before:w-5 before:bg-ink/40 sm:gap-3 sm:text-[11px] sm:tracking-[2.8px] sm:before:w-7 md:text-white/85 md:before:bg-white/60">
                 {current.featured.eyebrow}
               </p>
-              <h3 className="mt-2.5 font-serif text-3xl font-normal leading-[1.06] tracking-[-0.01em] md:mt-3 md:text-[42px] xl:text-[54px]">
+              <h3 className="mt-2 font-serif text-2xl font-normal leading-[1.08] tracking-[-0.01em] sm:text-3xl md:mt-3 md:text-[42px] xl:text-[54px]">
                 {current.featured.title}
                 <span className="block text-ink/90 md:text-white/95">{current.featured.italicTitle}</span>
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted md:mt-3.5 md:text-white/85 xl:text-[15px]">
+              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted sm:text-sm md:mt-3.5 md:line-clamp-none md:text-white/85 xl:text-[15px]">
                 {current.featured.description}
               </p>
-              <span className="mt-5 inline-flex items-center gap-3 border border-ink px-5 py-2.5 text-xs uppercase tracking-[2px] text-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-cream md:mt-6 md:border-white/80 md:bg-black/25 md:px-6 md:text-white md:backdrop-blur-[2px] md:group-hover:border-white md:group-hover:bg-white md:group-hover:text-ink">
+              <span className="mt-4 inline-flex items-center gap-2.5 border border-ink px-4 py-2 text-[11px] uppercase tracking-[1.8px] text-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-cream sm:mt-5 sm:px-5 sm:py-2.5 sm:text-xs md:mt-6 md:border-white/80 md:bg-black/25 md:px-6 md:text-white md:backdrop-blur-[2px] md:group-hover:border-white md:group-hover:bg-white md:group-hover:text-ink">
                 {current.featured.cta}
                 <Icon
                   name="arrowRight"
@@ -96,7 +96,7 @@ export default function CollectionsShowcase() {
                 className="group flex aspect-square flex-col items-center justify-between overflow-hidden rounded-[8px] border border-transparent bg-[#f4f1ea] p-3 transition-colors duration-300 hover:border-ink/40 sm:p-5"
               >
                 <div className="relative w-full flex-1 overflow-hidden rounded-[6px]">
-                  <Image
+                  <SkeletonImage
                     src={card.image}
                     alt={card.alt}
                     fill

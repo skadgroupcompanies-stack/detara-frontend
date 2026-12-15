@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import SkeletonImage from "@/components/ui/SkeletonImage";
 import type { Product } from "@/data/home";
 import { formatPrice, useCurrency } from "@/lib/currency";
 
@@ -81,7 +81,7 @@ export default function ProductCard({
           catalogCard ? "min-h-[125px] sm:min-h-[210px]" : "min-h-[210px]"
         }`}
       >
-        <Image
+        <SkeletonImage
           src={product.image}
           alt={product.name}
           fill
