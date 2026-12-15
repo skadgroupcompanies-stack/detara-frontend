@@ -52,18 +52,18 @@ const infoColumns = [
 ];
 
 const payments = [
-  { name: "Mastercard", src: "/logos/mastercard.svg" },
-  { name: "Visa", src: "/logos/visa.svg" },
-  { name: "PayPal", src: "/logos/paypal.svg" },
-  { name: "Apple Pay", src: "/logos/apple-pay.svg" },
-  { name: "Klarna", src: "/logos/klarna.svg" },
+  { name: "Mastercard", src: "/images/logos/mastercard.svg" },
+  { name: "Visa", src: "/images/logos/visa.svg" },
+  { name: "PayPal", src: "/images/logos/paypal.svg" },
+  { name: "Apple Pay", src: "/images/logos/apple-pay.svg" },
+  { name: "Klarna", src: "/images/logos/klarna.svg" },
 ];
 
 const couriers = [
-  { name: "DHL", src: "/logos/dhl.svg" },
-  { name: "UPS", src: "/logos/ups.svg" },
-  { name: "Brink's", src: "/logos/brinks.svg" },
-  { name: "PostNord", src: "/logos/postnord.svg" },
+  { name: "DHL", src: "/images/logos/dhl.svg" },
+  { name: "UPS", src: "/images/logos/ups.svg" },
+  { name: "Brink's", src: "/images/logos/brinks.svg" },
+  { name: "PostNord", src: "/images/logos/postnord.svg" },
 ];
 
 const legal = [
