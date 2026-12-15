@@ -36,8 +36,8 @@ export default function ProductCard({
     <article
       className={`flex w-full flex-col items-center overflow-hidden bg-cream text-center transition-colors duration-300 ${
         catalogCard
-          ? "rounded-[6px] border border-line px-2.5 pb-4 pt-3 hover:border-ink sm:px-4 sm:pb-6 sm:pt-4"
-          : "rounded-[10px] border border-line px-4 pb-6 pt-4 hover:border-black"
+          ? "rounded-[6px] border border-transparent px-2.5 pb-4 pt-3 hover:border-ink sm:px-4 sm:pb-6 sm:pt-4"
+          : "rounded-[10px] border border-transparent px-4 pb-6 pt-4 hover:border-black"
       }`}
     >
       {(badge || showWishlist) && (

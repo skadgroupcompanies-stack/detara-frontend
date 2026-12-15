@@ -309,7 +309,7 @@ export default function CustomJewelleryPage() {
             <Link
               key={piece.title}
               href={piece.href}
-              className="group flex flex-col items-center rounded-[6px] border border-line bg-cream px-3 pb-5 pt-4 text-center transition-colors duration-300 hover:border-ink sm:px-5 sm:pb-6 sm:pt-5"
+              className="group flex flex-col items-center rounded-[6px] border border-transparent bg-cream px-3 pb-5 pt-4 text-center transition-colors duration-300 hover:border-ink sm:px-5 sm:pb-6 sm:pt-5"
             >
               <div className="relative aspect-square w-full">
                 <Image

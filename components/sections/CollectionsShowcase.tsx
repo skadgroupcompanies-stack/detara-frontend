@@ -93,7 +93,7 @@ export default function CollectionsShowcase() {
               <Link
                 key={`${current.id}-${i}`}
                 href={`/collections/${current.id}`}
-                className="group flex aspect-square flex-col items-center justify-between overflow-hidden rounded-[8px] border border-line/60 bg-[#f4f1ea] p-3 transition-colors duration-300 hover:border-ink/35 sm:p-5"
+                className="group flex aspect-square flex-col items-center justify-between overflow-hidden rounded-[8px] border border-transparent bg-[#f4f1ea] p-3 transition-colors duration-300 hover:border-ink/40 sm:p-5"
               >
                 <div className="relative w-full flex-1 overflow-hidden rounded-[6px]">
                   <Image

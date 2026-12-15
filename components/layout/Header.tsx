@@ -85,10 +85,10 @@ export default function Header() {
         }}
         className={`fixed inset-x-0 top-0 z-50 px-4 transition-colors duration-300 md:px-7 ${
           solid ? "border-b border-line bg-cream text-ink" : "bg-transparent text-white"
-        } ${scrolled ? "py-3" : "pb-0 pt-7"}`}
+        }`}
       >
         <div className="relative">
-          <div className="grid grid-cols-[1fr_auto_1fr] items-start">
+          <div className={`grid grid-cols-[1fr_auto_1fr] ${scrolled ? "items-center" : "items-start"}`}>
           <div className="flex h-8 items-center gap-2.5 sm:gap-4 md:gap-5">
             <button
               className="lg:hidden"
@@ -189,9 +189,9 @@ export default function Header() {
         </div>
 
         <nav
-          className={`${open ? "flex max-h-[calc(100svh-4.5rem)] overflow-y-auto" : "hidden"} mt-3 flex-col gap-4 pb-4 lg:flex lg:max-h-none lg:flex-row lg:justify-center lg:gap-7 lg:overflow-visible ${
+          className={`${open ? "flex max-h-[calc(100svh-4.5rem)] overflow-y-auto" : "hidden"} mt-3 flex-col gap-4 pb-4 lg:flex lg:max-h-none lg:flex-row lg:items-center lg:justify-center lg:gap-4 lg:overflow-visible xl:gap-6 min-[1360px]:gap-7 ${
             scrolled
-              ? "lg:pb-0 min-[1360px]:absolute min-[1360px]:left-1/2 min-[1360px]:top-1/2 min-[1360px]:mt-0 min-[1360px]:w-max min-[1360px]:-translate-x-1/2 min-[1360px]:-translate-y-1/2"
+              ? "lg:absolute lg:left-1/2 lg:top-1/2 lg:mt-0 lg:w-max lg:-translate-x-1/2 lg:-translate-y-1/2 lg:pb-0"
               : ""
           }`}
         >
@@ -205,7 +205,7 @@ export default function Header() {
               }}
               onPointerEnter={(e) => e.pointerType === "mouse" && !searching && show(link)}
               onFocus={() => !searching && show(link)}
-              className={`border-b pb-1 text-base uppercase tracking-[1.71px] ${
+              className={`border-b py-0.5 text-base uppercase tracking-[1.71px] lg:text-xs lg:tracking-[1.3px] xl:text-sm xl:tracking-[1.5px] min-[1360px]:text-base min-[1360px]:tracking-[1.71px] ${
                 active === link ? "border-current" : "border-transparent"
               }`}
             >
