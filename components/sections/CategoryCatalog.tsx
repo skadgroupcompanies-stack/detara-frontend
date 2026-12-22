@@ -27,6 +27,13 @@ const CARD_METALS = [
   { name: "18k rose gold", fill: "#d9b19d" },
 ] as const;
 
+const SIBLING_CATEGORIES = [
+  { slug: "rings", label: "Rings", image: "/images/ring-2.webp", href: "/collections/rings" },
+  { slug: "earrings", label: "Earrings", image: "/images/earring-2.webp", href: "/collections/earrings" },
+  { slug: "necklaces", label: "Necklaces", image: "/images/necklace.webp", href: "/collections/necklaces" },
+  { slug: "bracelets", label: "Bracelets", image: "/images/bracelet.webp", href: "/collections/bracelets" },
+] as const;
+
 function CatalogProductCard({ product }: { product: CategoryProduct }) {
   const [metalIndex, setMetalIndex] = useState(1);
   const [saved, setSaved] = useState(false);
@@ -157,6 +164,7 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
   const [sortBy, setSortBy] = useState<SortOption>("best-sellers");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [page, setPage] = useState(1);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const gridRef = useRef<HTMLDivElement>(null);
 
   const filteredProducts = useMemo(() => {
@@ -229,8 +237,9 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
     gridRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const heroImage =
-    category.slug === "jewellery" ? "/images/hero.png" : category.banners[0].image;
+  const isAllJewellery = category.slug === "jewellery";
+  const heroImage = isAllJewellery ? "/images/hero.png" : category.banners[0].image;
+  const exploreMore = SIBLING_CATEGORIES.filter((c) => c.slug !== category.slug).slice(0, 3);
 
   return (
     <div className="bg-cream">
@@ -243,116 +252,160 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
                 Home
               </Link>
             </li>
-            {category.slug !== "jewellery" && (
+            {!isAllJewellery && (
               <>
                 <li aria-hidden>/</li>
                 <li>
                   <Link href="/collections/jewellery" className="transition-colors hover:text-ink">
-                    Jewellery
+                    All jewellery
                   </Link>
                 </li>
               </>
             )}
             <li aria-hidden>/</li>
             <li className="text-ink">
-              {category.slug === "jewellery" ? "All jewellery" : category.title}
+              {isAllJewellery ? "All jewellery" : category.title}
             </li>
           </ol>
         </nav>
 
-        {/* Split Editorial Hero */}
-        <header className="mt-4 grid grid-cols-1 items-center gap-5 sm:mt-5 sm:gap-6 lg:mt-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
-          <div className="max-w-lg">
-            <h1 className="font-serif text-3xl font-normal leading-[1.05] text-ink sm:text-5xl lg:text-[56px]">
-              {category.slug === "jewellery" ? "All jewellery" : category.title}
-            </h1>
-            <p className="mt-2.5 text-xs leading-relaxed text-muted sm:mt-3 sm:text-base">
-              {category.slug === "jewellery"
-                ? "Discover fine diamonds and sculptural gold, from everyday essentials to pieces for life's defining moments."
-                : category.description.charAt(0).toUpperCase() +
-                  category.description.slice(1).toLowerCase()}
-            </p>
-          </div>
+        {isAllJewellery ? (
+          <>
+            {/* All Jewellery Split Editorial Hero */}
+            <header className="mt-4 grid grid-cols-1 items-center gap-5 sm:mt-5 sm:gap-6 lg:mt-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
+              <div className="max-w-lg">
+                <h1 className="font-serif text-3xl font-normal leading-[1.05] text-ink sm:text-5xl lg:text-[56px]">
+                  All jewellery
+                </h1>
+                <p className="mt-2.5 text-xs leading-relaxed text-muted sm:mt-3 sm:text-base">
+                  Discover fine diamonds and sculptural gold, from everyday essentials to pieces for
+                  life&apos;s defining moments.
+                </p>
+              </div>
 
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-sand/40 lg:aspect-[16/8]">
-            <SkeletonImage
-              src={heroImage}
-              alt={category.title}
-              fill
-              priority
-              sizes="(min-width: 1024px) 52vw, 96vw"
-              className="object-cover object-center"
-            />
-          </div>
-        </header>
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-sand/40 lg:aspect-[16/8]">
+                <SkeletonImage
+                  src={heroImage}
+                  alt={category.title}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 52vw, 96vw"
+                  className="object-cover object-center"
+                />
+              </div>
+            </header>
 
-        {/* Explore by category */}
-        <section className="mt-7 sm:mt-10 lg:mt-12">
-          <h2 className="font-serif text-xl font-normal text-ink sm:text-2xl">
-            Explore by category
-          </h2>
+            {/* Explore by category */}
+            <section className="mt-7 sm:mt-10 lg:mt-12">
+              <h2 className="font-serif text-xl font-normal text-ink sm:text-2xl">
+                Explore by category
+              </h2>
 
-          <div
-            className={`no-scrollbar mt-3.5 flex gap-2.5 overflow-x-auto sm:mt-4 sm:gap-4 lg:mt-5 lg:grid lg:gap-5 lg:overflow-visible ${
-              category.subcategories.length >= 6
-                ? "lg:grid-cols-6"
-                : "lg:grid-cols-5"
-            }`}
-          >
-            {category.subcategories.map((sub) => {
-              const active = selectedSubs.includes(sub.id);
-              const cardContent = (
-                <>
-                  <div
-                    className={`relative aspect-[5/4] w-full overflow-hidden border bg-image-neutral transition-colors duration-300 ${
-                      active
-                        ? "border-ink bg-soft"
-                        : "border-transparent group-hover:border-ink/40 group-hover:bg-soft"
-                    }`}
+              <div
+                className={`no-scrollbar mt-3.5 flex gap-2.5 overflow-x-auto sm:mt-4 sm:gap-4 lg:mt-5 lg:grid lg:gap-5 lg:overflow-visible ${
+                  category.subcategories.length >= 6 ? "lg:grid-cols-6" : "lg:grid-cols-5"
+                }`}
+              >
+                {category.subcategories.map((sub) => (
+                  <Link
+                    key={sub.id}
+                    href={sub.href ?? "/collections/jewellery"}
+                    className="group block w-[112px] shrink-0 sm:w-[140px] lg:w-auto"
                   >
-                    <SkeletonImage
-                      src={sub.image}
-                      alt={sub.label}
-                      fill
-                      sizes="(min-width: 1024px) 16vw, 136px"
-                      className="object-contain p-1.5 mix-blend-multiply sm:p-2.5"
-                    />
-                  </div>
-                  <span className="mt-2 flex items-center justify-between text-[11px] font-medium text-ink sm:mt-2.5 sm:text-[13px]">
-                    <span className="truncate">{sub.label}</span>
-                    <Icon
-                      name="arrowRight"
-                      className="size-3 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink sm:size-3.5"
-                    />
-                  </span>
-                </>
-              );
+                    <div className="relative aspect-[5/4] w-full overflow-hidden border border-transparent bg-image-neutral transition-colors duration-300 group-hover:border-ink/40 group-hover:bg-soft">
+                      <SkeletonImage
+                        src={sub.image}
+                        alt={sub.label}
+                        fill
+                        sizes="(min-width: 1024px) 16vw, 136px"
+                        className="object-contain p-1.5 mix-blend-multiply sm:p-2.5"
+                      />
+                    </div>
+                    <span className="mt-2 flex items-center justify-between text-[11px] font-medium text-ink sm:mt-2.5 sm:text-[13px]">
+                      <span className="truncate">{sub.label}</span>
+                      <Icon
+                        name="arrowRight"
+                        className="size-3 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink sm:size-3.5"
+                      />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          </>
+        ) : (
+          /* Particular Category Header: Title + ALL <CATEGORY> on left, Style Cards on right */
+          <header className="mt-4 grid grid-cols-1 items-start gap-6 sm:mt-6 lg:grid-cols-[0.34fr_0.66fr] lg:gap-10">
+            <div>
+              <h1 className="font-serif text-3xl font-normal leading-[1.05] text-ink sm:text-5xl lg:text-[52px]">
+                {category.title}
+              </h1>
+              <p className="mt-2.5 max-w-xs text-xs leading-relaxed text-muted sm:mt-3 sm:text-sm">
+                {category.description.charAt(0).toUpperCase() +
+                  category.description.slice(1).toLowerCase()}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedSubs([]);
+                  setPage(1);
+                }}
+                className={`mt-5 inline-block border-b pb-1 text-[10px] font-medium uppercase tracking-[1.8px] transition-colors ${
+                  selectedSubs.length === 0
+                    ? "border-ink text-ink"
+                    : "border-transparent text-muted hover:border-ink hover:text-ink"
+                }`}
+              >
+                All {category.title}
+              </button>
+            </div>
 
-              return sub.href ? (
-                <Link
-                  key={sub.id}
-                  href={sub.href}
-                  className="group block w-[112px] shrink-0 sm:w-[140px] lg:w-auto"
-                >
-                  {cardContent}
-                </Link>
-              ) : (
-                <button
-                  key={sub.id}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => {
-                    setSelectedSubs(active && selectedSubs.length === 1 ? [] : [sub.id]);
-                    setPage(1);
-                  }}
-                  className="group block w-[112px] shrink-0 text-left sm:w-[140px] lg:w-auto"
-                >
-                  {cardContent}
-                </button>
-              );
-            })}
-          </div>
-        </section>
+            <div
+              className={`no-scrollbar flex gap-3 overflow-x-auto sm:gap-4 lg:grid lg:overflow-visible ${
+                category.subcategories.length >= 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"
+              }`}
+            >
+              {category.subcategories.map((sub) => {
+                const active = selectedSubs.includes(sub.id);
+                return (
+                  <button
+                    key={sub.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => {
+                      setSelectedSubs(active && selectedSubs.length === 1 ? [] : [sub.id]);
+                      setPage(1);
+                    }}
+                    className="group block w-[132px] shrink-0 text-left sm:w-[164px] lg:w-auto"
+                  >
+                    <div
+                      className={`relative aspect-square w-full overflow-hidden border bg-image-neutral transition-colors duration-300 ${
+                        active
+                          ? "border-ink bg-soft"
+                          : "border-transparent group-hover:border-ink/40 group-hover:bg-soft"
+                      }`}
+                    >
+                      <SkeletonImage
+                        src={sub.image}
+                        alt={sub.label}
+                        fill
+                        sizes="(min-width: 1024px) 15vw, 164px"
+                        className="object-contain p-2.5 mix-blend-multiply sm:p-3.5"
+                      />
+                    </div>
+                    <span className="mt-2 flex items-center justify-between text-xs font-medium text-ink sm:mt-2.5">
+                      <span className="truncate">{sub.label}</span>
+                      <Icon
+                        name="arrowRight"
+                        className="size-3.5 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink"
+                      />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </header>
+        )}
 
         {/* Toolbar */}
         <div
@@ -490,8 +543,103 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
         </div>
       </div>
 
+      {!isAllJewellery && (
+        <>
+          {/* Finding your fit FAQ */}
+          <section className="border-t border-line bg-cream">
+            <div className="mx-auto grid max-w-[1640px] grid-cols-1 gap-8 px-4 py-12 sm:px-8 sm:py-16 lg:grid-cols-[0.38fr_0.62fr] lg:gap-12 lg:px-12 2xl:px-16">
+              <div>
+                <h2 className="font-serif text-3xl font-normal text-ink sm:text-[36px]">
+                  Finding your fit
+                </h2>
+                <p className="mt-2.5 max-w-xs text-xs leading-relaxed text-muted sm:text-sm">
+                  Determine which styles, proportions and specifications suit you before choosing
+                  your piece.
+                </p>
+              </div>
+
+              <div className="divide-y divide-line border-t border-b border-line">
+                {category.faqs.map((faq, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div key={faq.question}>
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        className="flex w-full items-center justify-between gap-4 py-4 text-left text-xs font-medium text-ink transition-opacity hover:opacity-75 sm:text-sm"
+                      >
+                        <span>{faq.question}</span>
+                        <span className="text-base leading-none text-muted" aria-hidden>
+                          {isOpen ? "−" : "+"}
+                        </span>
+                      </button>
+                      <div
+                        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <p className="pb-4 pr-8 text-xs leading-relaxed text-muted sm:text-sm">
+                            {faq.answer}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* Explore more jewellery */}
+          <section className="border-t border-line bg-cream">
+            <div className="mx-auto max-w-[1640px] px-4 py-12 sm:px-8 sm:py-16 lg:px-12 2xl:px-16">
+              <div className="flex items-end justify-between gap-4">
+                <h2 className="font-serif text-2xl font-normal text-ink sm:text-[32px]">
+                  Explore more jewellery
+                </h2>
+                <Link
+                  href="/collections/jewellery"
+                  className="group inline-flex items-center gap-2 text-xs font-medium text-ink transition-colors hover:text-muted"
+                >
+                  <span>All jewellery</span>
+                  <Icon
+                    name="arrowRight"
+                    className="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
+                  />
+                </Link>
+              </div>
+
+              <div className="mt-5 grid grid-cols-3 gap-2.5 sm:mt-6 sm:gap-5">
+                {exploreMore.map((item) => (
+                  <Link key={item.slug} href={item.href} className="group block">
+                    <div className="relative aspect-[5/4] w-full overflow-hidden border border-transparent bg-image-neutral transition-colors duration-300 group-hover:border-ink/40 group-hover:bg-soft sm:aspect-[16/9]">
+                      <SkeletonImage
+                        src={item.image}
+                        alt={item.label}
+                        fill
+                        sizes="(min-width: 640px) 30vw, 31vw"
+                        className="object-contain p-1.5 mix-blend-multiply sm:p-4"
+                      />
+                    </div>
+                    <span className="mt-2 flex items-center justify-between text-[11px] font-medium text-ink sm:mt-2.5 sm:text-[13px]">
+                      <span className="truncate">{item.label}</span>
+                      <Icon
+                        name="arrowRight"
+                        className="size-3 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink sm:size-3.5"
+                      />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </section>
+        </>
+      )}
+
       <TrustBar />
-      <Support />
+      {isAllJewellery && <Support />}
 
       <CategoryFilterDrawer
         open={filtersOpen}

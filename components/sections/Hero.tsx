@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Icon from "@/components/ui/Icon";
 import SkeletonImage from "@/components/ui/SkeletonImage";
 
@@ -42,19 +42,19 @@ const AUTOPLAY_MS = 5500;
 
 export default function Hero() {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const current = SLIDES[index];
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setIndex((i) => (i + 1) % SLIDES.length);
+    }, AUTOPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [index]);
 
   const nextSlide = () => setIndex((i) => (i + 1) % SLIDES.length);
 
   return (
-    <section
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
-      className="relative mt-[57px] h-[calc(100svh-57px)] max-h-[840px] min-h-[520px] w-full overflow-hidden bg-dark lg:mt-[106px] lg:h-[calc(100svh-106px)]"
-    >
+    <section className="relative mt-[57px] h-[calc(100svh-57px)] max-h-[840px] min-h-[500px] w-full overflow-hidden bg-dark lg:mt-[106px] lg:h-[calc(100svh-106px)]">
       {/* Full-width smooth sliding editorial images */}
       <div
         className="absolute inset-0 flex h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
@@ -87,15 +87,17 @@ export default function Hero() {
       {/* Editorial overlay aligned to site container */}
       <div className="relative z-10 mx-auto flex h-full max-w-[1640px] flex-col justify-end px-4 pb-10 text-cream sm:px-8 sm:pb-14 lg:px-12 lg:pb-20 2xl:px-16">
         <div className="max-w-2xl">
-          <p className="text-[11px] uppercase tracking-[2.4px] text-[#d9d5cd] sm:text-[13px] sm:tracking-[2.8px]">
-            {current.eyebrow}
-          </p>
-          <h1 className="mt-3 whitespace-pre-line font-serif text-[40px] font-normal leading-[1.06] tracking-[-0.01em] text-cream sm:mt-3.5 sm:text-6xl lg:mt-4 lg:text-[74px] xl:text-[82px] xl:leading-[88px]">
-            {current.title}
-          </h1>
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#ddd7cd] sm:mt-5 sm:text-lg">
-            {current.description}
-          </p>
+          <div key={current.eyebrow} className="nf-fade-up">
+            <p className="text-[11px] uppercase tracking-[2.4px] text-[#d9d5cd] sm:text-[13px] sm:tracking-[2.8px]">
+              {current.eyebrow}
+            </p>
+            <h1 className="mt-3 whitespace-pre-line font-serif text-[40px] font-normal leading-[1.06] tracking-[-0.01em] text-cream sm:mt-3.5 sm:text-6xl lg:mt-4 lg:text-[74px] xl:text-[82px] xl:leading-[88px]">
+              {current.title}
+            </h1>
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#ddd7cd] sm:mt-5 sm:text-lg">
+              {current.description}
+            </p>
+          </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-5 sm:mt-8 sm:gap-7">
             <Link
@@ -114,35 +116,37 @@ export default function Hero() {
                 type="button"
                 onClick={nextSlide}
                 aria-label="Next hero collection"
-                className="text-xs tracking-[1.6px] text-[#d9d5cd] transition-colors hover:text-cream sm:text-sm"
+                className="text-xs tabular-nums tracking-[1.6px] text-[#d9d5cd] transition-colors hover:text-cream sm:text-sm"
               >
                 0{index + 1} / 0{SLIDES.length}
               </button>
-              <div className="flex items-center gap-2">
+
+              <div className="flex items-center gap-2" role="tablist" aria-label="Hero slides">
                 {SLIDES.map((s, i) => {
                   const isActive = i === index;
                   return (
                     <button
                       key={s.eyebrow}
                       type="button"
+                      role="tab"
                       aria-label={`Show ${s.eyebrow}`}
-                      aria-pressed={isActive}
+                      aria-selected={isActive}
                       onClick={() => setIndex(i)}
-                      className={`relative h-[2px] overflow-hidden bg-cream/30 transition-[width] duration-300 ${
-                        isActive ? "w-10" : "w-4 hover:bg-cream/55"
-                      }`}
+                      className="group flex h-6 items-center py-2"
                     >
-                      {isActive && (
-                        <span
-                          key={index}
-                          onAnimationEnd={nextSlide}
-                          style={{
-                            animationDuration: `${AUTOPLAY_MS}ms`,
-                            animationPlayState: paused ? "paused" : "running",
-                          }}
-                          className="hero-progress block h-full w-full bg-cream"
-                        />
-                      )}
+                      <span
+                        className={`relative block h-[2px] overflow-hidden bg-cream/30 transition-[width] duration-300 ${
+                          isActive ? "w-10" : "w-4 group-hover:bg-cream/60"
+                        }`}
+                      >
+                        {isActive && (
+                          <span
+                            key={`progress-${index}`}
+                            style={{ animationDuration: `${AUTOPLAY_MS}ms` }}
+                            className="hero-progress block h-full w-full bg-cream"
+                          />
+                        )}
+                      </span>
                     </button>
                   );
                 })}

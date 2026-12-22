@@ -35,12 +35,6 @@ export type ProductDetail = {
 
 export const METAL_OPTIONS: MetalOption[] = [
   {
-    id: "14k-rose-gold",
-    label: "14K Rose Gold",
-    swatch: "linear-gradient(135deg, #d89678 0%, #f5d2be 52%, #c97f5f 100%)",
-    multiplier: 1,
-  },
-  {
     id: "14k-white-gold",
     label: "14K White Gold",
     swatch: "linear-gradient(135deg, #c2c1be 0%, #f5f5f4 52%, #a8a7a4 100%)",
@@ -53,10 +47,10 @@ export const METAL_OPTIONS: MetalOption[] = [
     multiplier: 1,
   },
   {
-    id: "18k-rose-gold",
-    label: "18K Rose Gold",
-    swatch: "linear-gradient(135deg, #df9d7e 0%, #f7d9c6 52%, #cc8464 100%)",
-    multiplier: 1.12,
+    id: "14k-rose-gold",
+    label: "14K Rose Gold",
+    swatch: "linear-gradient(135deg, #d89678 0%, #f5d2be 52%, #c97f5f 100%)",
+    multiplier: 1,
   },
   {
     id: "18k-white-gold",
@@ -70,9 +64,17 @@ export const METAL_OPTIONS: MetalOption[] = [
     swatch: "linear-gradient(135deg, #e1b94f 0%, #faf1d8 52%, #cca137 100%)",
     multiplier: 1.12,
   },
+  {
+    id: "18k-rose-gold",
+    label: "18K Rose Gold",
+    swatch: "linear-gradient(135deg, #df9d7e 0%, #f7d9c6 52%, #cc8464 100%)",
+    multiplier: 1.12,
+  },
 ];
 
 export const CARAT_OPTIONS = ["0.25 CT", "0.50 CT", "0.70 CT", "1.00 CT", "1.50 CT", "2.00 CT"];
+
+export const BRACELET_CARAT_OPTIONS = ["1.00 CT", "2.00 CT", "3.00 CT", "4.00 CT", "5.00 CT"];
 
 export const CARAT_MULTIPLIER: Record<string, number> = {
   "0.25 CT": 0.68,
@@ -81,19 +83,25 @@ export const CARAT_MULTIPLIER: Record<string, number> = {
   "1.00 CT": 1,
   "1.50 CT": 1.32,
   "2.00 CT": 1.68,
+  "3.00 CT": 1.98,
+  "4.00 CT": 2.35,
+  "5.00 CT": 2.75,
 };
 
 const RING_SIZES: SizeOption[] = [
-  { primary: "4", secondary: "UK I" },
-  { primary: "4.5", secondary: "UK J" },
-  { primary: "5", secondary: "UK K" },
-  { primary: "5.5", secondary: "UK L" },
-  { primary: "6", secondary: "UK M" },
-  { primary: "6.5", secondary: "UK N" },
-  { primary: "7", secondary: "UK O" },
-  { primary: "7.5", secondary: "UK P" },
-  { primary: "8", secondary: "UK Q" },
-  { primary: "8.5", secondary: "UK R" },
+  { primary: "4", secondary: "UK H" },
+  { primary: "4.5", secondary: "UK I" },
+  { primary: "5", secondary: "UK J" },
+  { primary: "5.5", secondary: "UK K" },
+  { primary: "6", secondary: "UK L" },
+  { primary: "6.5", secondary: "UK M" },
+  { primary: "7", secondary: "UK N" },
+  { primary: "7.5", secondary: "UK O" },
+  { primary: "8", secondary: "UK P" },
+  { primary: "8.5", secondary: "UK Q" },
+  { primary: "9", secondary: "UK R" },
+  { primary: "9.5", secondary: "UK S" },
+  { primary: "10", secondary: "UK T" },
 ];
 
 const EARRING_SIZES: SizeOption[] = [
@@ -113,11 +121,13 @@ const NECKLACE_SIZES: SizeOption[] = [
 ];
 
 const BRACELET_SIZES: SizeOption[] = [
-  { primary: "6.0 in", secondary: "15 cm" },
-  { primary: "6.5 in", secondary: "16.5 cm" },
-  { primary: "7.0 in", secondary: "18 cm" },
-  { primary: "7.5 in", secondary: "19 cm" },
-  { primary: "8.0 in", secondary: "20 cm" },
+  { primary: "16" },
+  { primary: "17" },
+  { primary: "18" },
+  { primary: "19" },
+  { primary: "20" },
+  { primary: "21" },
+  { primary: "22" },
 ];
 
 const LIFESTYLE_BY_CATEGORY: Record<string, string> = {
@@ -192,9 +202,17 @@ function sizeConfigForCategory(slug: string): {
     return { heading: "Chain Length", options: NECKLACE_SIZES, defaultSize: NECKLACE_SIZES[2] };
   }
   if (slug === "bracelets") {
-    return { heading: "Bracelet Length", options: BRACELET_SIZES, defaultSize: BRACELET_SIZES[2] };
+    return {
+      heading: "Bracelet length * · cm",
+      options: BRACELET_SIZES,
+      defaultSize: BRACELET_SIZES[2],
+    };
   }
-  return { heading: "Ring Size", options: RING_SIZES, defaultSize: RING_SIZES[2] };
+  return {
+    heading: "Ring size * · US / UK",
+    options: RING_SIZES,
+    defaultSize: RING_SIZES[2],
+  };
 }
 
 function descriptionFor(name: string, categoryLabel: string): string {
@@ -265,7 +283,7 @@ function buildDetailFromCategoryProduct(
       alt1 === product.image ? product.image : alt1,
       alt2 === product.image ? product.image : alt2,
     ],
-    caratOptions: CARAT_OPTIONS,
+    caratOptions: resolved.slug === "bracelets" ? BRACELET_CARAT_OPTIONS : CARAT_OPTIONS,
     defaultCarat: "1.00 CT",
     defaultMetalId: product.metals.includes("Rose Gold") ? "14k-rose-gold" : "18k-yellow-gold",
     defaultOrigin: product.gemstone === "Natural Diamond" ? "Natural" : "Lab - Grown",
@@ -292,7 +310,7 @@ function buildDetailFromHomeProduct(product: Product, categorySlug: string): Pro
     specs: ["D-G Colour", "VVS-Clarity", "Excellent Cut", "IGI/GIA Certified"],
     basePrice: product.price,
     images: [product.image, lifestyle, alt1, alt2],
-    caratOptions: CARAT_OPTIONS,
+    caratOptions: cat.slug === "bracelets" ? BRACELET_CARAT_OPTIONS : CARAT_OPTIONS,
     defaultCarat: "1.00 CT",
     defaultMetalId: "18k-yellow-gold",
     defaultOrigin: "Lab - Grown",

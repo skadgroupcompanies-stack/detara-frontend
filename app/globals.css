@@ -103,6 +103,10 @@ h2 {
     opacity: 1 !important;
     transform: none !important;
   }
+
+  .hero-progress {
+    transform: scaleX(1) !important;
+  }
 }
 
 @keyframes nfFadeUp {
