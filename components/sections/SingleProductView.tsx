@@ -2,19 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronDown,
-  Gem,
-  Headset,
-  Heart,
-  Info,
-  Lock,
-  MessageCircle,
-  RotateCcw,
-  Truck,
-} from "lucide-react";
+import Icon, { type IconName } from "@/components/ui/Icon";
 import ProductCard from "@/components/ui/ProductCard";
 import SkeletonImage from "@/components/ui/SkeletonImage";
 import {
@@ -25,12 +13,12 @@ import {
 } from "@/data/products";
 import { formatPrice, useCurrency } from "@/lib/currency";
 
-const PROMISE_ITEMS = [
-  { Icon: Truck, label: "Free Insured Shipping" },
-  { Icon: Gem, label: "IGI/GIA Certified" },
-  { Icon: RotateCcw, label: "30-Day Returns" },
-  { Icon: Lock, label: "Secure Checkout" },
-] as const;
+const PROMISE_ITEMS: { icon: IconName; label: string }[] = [
+  { icon: "truck", label: "Free Insured Shipping" },
+  { icon: "diamond", label: "IGI/GIA Certified" },
+  { icon: "returns", label: "30-Day Returns" },
+  { icon: "lock", label: "Secure Checkout" },
+];
 
 export default function SingleProductView({ product }: { product: ProductDetail }) {
   const currency = useCurrency();
@@ -158,18 +146,18 @@ export default function SingleProductView({ product }: { product: ProductDetail 
                 >
                   The DETARA Promise
                 </h2>
-                <Info className="size-4 text-ink" strokeWidth={1.6} aria-hidden="true" />
+                <Icon name="info" className="size-4 text-ink" />
               </div>
 
               <div className="grid grid-cols-2 gap-y-4 py-5 sm:grid-cols-4 sm:gap-y-0 sm:divide-x sm:divide-line">
-                {PROMISE_ITEMS.map(({ Icon: PromiseIcon, label }) => (
+                {PROMISE_ITEMS.map((item) => (
                   <div
-                    key={label}
+                    key={item.label}
                     className="flex items-center gap-2.5 px-2 first:pl-0 sm:justify-center sm:px-3"
                   >
-                    <PromiseIcon className="size-5 shrink-0 text-ink" strokeWidth={1.35} aria-hidden="true" />
+                    <Icon name={item.icon} className="size-5 text-ink" />
                     <span className="text-[11px] leading-tight text-ink sm:text-xs">
-                      {label}
+                      {item.label}
                     </span>
                   </div>
                 ))}
@@ -189,12 +177,11 @@ export default function SingleProductView({ product }: { product: ProductDetail 
                       className="flex w-full items-center justify-between py-4 text-left font-serif text-lg text-ink transition-colors hover:text-muted sm:text-xl"
                     >
                       <span>{item.title}</span>
-                      <ChevronDown
-                        className={`size-4 shrink-0 text-muted transition-transform duration-300 ${
+                      <Icon
+                        name="chevronDown"
+                        className={`size-4 text-muted transition-transform duration-300 ${
                           isOpen ? "rotate-180" : ""
                         }`}
-                        strokeWidth={1.5}
-                        aria-hidden="true"
                       />
                     </button>
                     <div
@@ -384,12 +371,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
                 onClick={() => setWishlisted((w) => !w)}
                 className="flex size-[46px] shrink-0 items-center justify-center border border-line bg-transparent text-ink transition-colors hover:border-ink"
               >
-                <Heart
-                  className="size-4"
-                  strokeWidth={1.5}
-                  fill={wishlisted ? "currentColor" : "none"}
-                  aria-hidden="true"
-                />
+                <Icon name="heart" className="size-4" filled={wishlisted} />
               </button>
             </div>
 
@@ -440,10 +422,10 @@ export default function SingleProductView({ product }: { product: ProductDetail 
                   className="flex w-full items-center justify-between py-3 text-left text-sm text-ink transition-colors hover:text-muted"
                 >
                   <span className="flex items-center gap-3">
-                    <MessageCircle className="size-4 text-ink" strokeWidth={1.5} aria-hidden="true" />
+                    <Icon name="chat" className="size-4 text-ink" />
                     <span>Speak With Concierge</span>
                   </span>
-                  <ArrowUpRight className="size-4 text-muted" strokeWidth={1.5} aria-hidden="true" />
+                  <Icon name="external" className="size-4 text-muted" />
                 </button>
                 <button
                   type="button"
@@ -455,10 +437,10 @@ export default function SingleProductView({ product }: { product: ProductDetail 
                   className="flex w-full items-center justify-between py-3 text-left text-sm text-ink transition-colors hover:text-muted"
                 >
                   <span className="flex items-center gap-3">
-                    <Headset className="size-4 text-ink" strokeWidth={1.5} aria-hidden="true" />
+                    <Icon name="concierge" className="size-4 text-ink" />
                     <span>Private Consultation</span>
                   </span>
-                  <ArrowUpRight className="size-4 text-muted" strokeWidth={1.5} aria-hidden="true" />
+                  <Icon name="external" className="size-4 text-muted" />
                 </button>
               </div>
             </div>
@@ -479,7 +461,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
               className="inline-flex items-center gap-2 border-b border-ink/60 pb-1 text-xs tracking-[0.06em] text-ink transition-colors hover:border-ink"
             >
               <span>View All {product.categoryLabel}</span>
-              <ArrowRight className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+              <Icon name="arrowRight" className="size-3.5" />
             </Link>
           </div>
 
@@ -511,7 +493,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
               className="inline-flex items-center gap-2 border-b border-ink/60 pb-1 text-xs tracking-[0.06em] text-ink transition-colors hover:border-ink"
             >
               <span>Explore All Jewellery</span>
-              <ArrowRight className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+              <Icon name="arrowRight" className="size-3.5" />
             </Link>
           </div>
 
@@ -534,10 +516,9 @@ export default function SingleProductView({ product }: { product: ProductDetail 
                   </div>
                   <span className="mt-2.5 flex items-center justify-between text-xs tracking-[0.2px] text-ink">
                     <span>{col.label}</span>
-                    <ArrowRight
+                    <Icon
+                      name="arrowRight"
                       className="size-3.5 text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
                     />
                   </span>
                 </Link>

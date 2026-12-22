@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowRight, Mail } from "lucide-react";
+import Icon from "@/components/ui/Icon";
 
 export type LegalSection = {
   number: string;
@@ -103,7 +103,7 @@ export default function LegalPage({
           <div className="mt-8 flex flex-col items-start justify-between gap-5 border border-line bg-sand/55 px-5 py-6 sm:flex-row sm:items-center sm:px-8">
             <div className="flex items-center gap-3.5">
               <span className="flex size-10 shrink-0 items-center justify-center border border-line bg-white text-ink">
-                <Mail className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                <Icon name="mail" className="size-4" />
               </span>
               <div>
                 <p className="text-[11px] uppercase tracking-[1.8px] text-muted">
@@ -124,10 +124,9 @@ export default function LegalPage({
                 className="group inline-flex items-center justify-center gap-2 border border-line bg-white px-5 py-2.5 text-xs uppercase tracking-[1.4px] text-ink transition-colors hover:border-ink"
               >
                 <span>{crossLink.label}</span>
-                <ArrowRight
+                <Icon
+                  name="arrowRight"
                   className="size-3.5 transition-transform duration-200 group-hover:translate-x-1"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
                 />
               </Link>
               <Link

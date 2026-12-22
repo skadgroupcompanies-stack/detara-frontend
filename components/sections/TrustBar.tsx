@@ -1,26 +1,81 @@
+import Link from "next/link";
 import Icon, { type IconName } from "@/components/ui/Icon";
 
-const items: [IconName, string][] = [
-  ["diamond", "IGI & GIA Certified"],
-  ["shield", "Insured Shipping"],
-  ["globe", "Worldwide Delivery"],
-  ["lock", "Secure Checkout"],
-  ["returns", "Easy Returns"],
-  ["lifetime", "Lifetime Service"],
+const items: {
+  icon: IconName;
+  shortTitle: string;
+  title: string;
+  subtitle: string;
+  href: string;
+}[] = [
+  {
+    icon: "diamond",
+    shortTitle: "Certified",
+    title: "Certified diamonds",
+    subtitle: "IGI / GIA grading",
+    href: "/about",
+  },
+  {
+    icon: "truck",
+    shortTitle: "Insured",
+    title: "Insured delivery",
+    subtitle: "Delivery options",
+    href: "/contact",
+  },
+  {
+    icon: "lock",
+    shortTitle: "Secure",
+    title: "Secure payment",
+    subtitle: "Protected checkout",
+    href: "/terms-and-conditions",
+  },
+  {
+    icon: "returns",
+    shortTitle: "Returns",
+    title: "Care & returns",
+    subtitle: "View returns policy",
+    href: "/contact",
+  },
+  {
+    icon: "concierge",
+    shortTitle: "Concierge",
+    title: "Personal concierge",
+    subtitle: "Private assistance",
+    href: "/contact",
+  },
 ];
 
 export default function TrustBar() {
   return (
-    <ul className="no-scrollbar flex items-center gap-5 overflow-x-auto whitespace-nowrap bg-sand px-4 py-3.5 text-xs tracking-[0.5px] sm:flex-wrap sm:justify-center sm:gap-x-6 sm:gap-y-3 sm:overflow-visible sm:px-8 sm:py-5 sm:text-sm md:text-base">
-      {items.map(([icon, label], i) => (
-        <li key={label} className="flex shrink-0 items-center gap-4 xl:gap-6">
-          <span className="flex items-center gap-2">
-            <Icon name={icon} className="size-4 sm:size-5" />
-            <span>{label}</span>
-          </span>
-          {i < items.length - 1 && <span aria-hidden className="text-ink/30 xl:inline">·</span>}
-        </li>
-      ))}
-    </ul>
+    <div className="border-b border-line bg-soft">
+      <ul className="mx-auto grid max-w-[1640px] grid-cols-5 gap-1.5 px-3 py-3.5 sm:gap-4 sm:px-8 lg:gap-6 lg:px-12 lg:py-5 2xl:px-16">
+        {items.map((item) => (
+          <li key={item.title}>
+            <Link
+              href={item.href}
+              className="group flex flex-col items-center justify-center gap-1.5 text-center lg:flex-row lg:gap-3.5 lg:text-left"
+            >
+              <span className="flex size-7 shrink-0 items-center justify-center sm:size-8 lg:size-9">
+                <Icon
+                  name={item.icon}
+                  className="size-6 text-ink transition-colors group-hover:text-muted lg:size-8"
+                />
+              </span>
+              <div className="min-w-0 leading-tight">
+                <p className="text-[10px] font-medium text-ink transition-colors group-hover:text-muted sm:text-[11px] lg:hidden">
+                  {item.shortTitle}
+                </p>
+                <p className="hidden text-xs font-medium text-ink transition-colors group-hover:text-muted lg:block">
+                  {item.title}
+                </p>
+                <p className="mt-1 hidden text-[11px] text-muted lg:block">
+                  {item.subtitle}
+                </p>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

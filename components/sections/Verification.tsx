@@ -1,56 +1,89 @@
+import Link from "next/link";
 import Icon, { type IconName } from "@/components/ui/Icon";
+import SkeletonImage from "@/components/ui/SkeletonImage";
 
-const cards: [IconName, string, string][] = [
-  ["report", "IGI & GIA Dossier", "Official laboratory report included."],
-  ["verify", "Laser Inscription", "Girdle number matches your report."],
-  ["ring", "Made to Order", "Individually sourced after confirmation."],
+const guideLinks: { label: string; href: string; icon: IconName }[] = [
+  { label: "Natural or lab-grown?", href: "/journal", icon: "diamond" },
+  { label: "Cut, colour, clarity & carat", href: "/journal", icon: "fourCs" },
 ];
 
 const reports = [
-  ["Verify IGI", "https://www.igi.org/verify-your-report/"],
-  ["Verify GIA", "https://www.gia.edu/report-check-landing"],
-];
+  { label: "Verify IGI report", href: "https://www.igi.org/verify-your-report/" },
+  { label: "Verify GIA report", href: "https://www.gia.edu/report-check-landing" },
+] as const;
 
 export default function Verification() {
   return (
-    <section className="grid items-center gap-8 border-b border-line px-4 py-12 sm:py-16 md:px-12 lg:grid-cols-2 xl:px-[71px]">
-      <div className="space-y-4 text-center lg:text-left">
-        <p className="text-[11px] uppercase tracking-[2.5px] text-muted sm:text-xs">
-          Certification
-        </p>
-        <h2 className="font-serif text-3xl uppercase leading-[1.08] tracking-[-0.5px] sm:text-4xl md:text-[50px]">
-          Diamond Verification
-        </h2>
-        <p className="mx-auto max-w-lg text-sm leading-relaxed text-muted lg:mx-0">
-          Every centre stone is accompanied by an independent IGI or GIA report verifiable online.
-        </p>
-        <div className="grid grid-cols-2 gap-3 pt-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-4 lg:justify-start">
-          {reports.map(([label, href]) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex h-12 items-center justify-center gap-2 bg-ink px-5 text-xs uppercase tracking-[1.4px] text-cream transition-colors hover:bg-ink/85 sm:min-w-[180px]"
-            >
-              <span>{label}</span>
-              <Icon name="external" className="size-4" />
-            </a>
-          ))}
+    <section className="mx-auto max-w-[1640px] px-4 py-12 sm:px-8 sm:py-16 lg:px-12 2xl:px-16">
+      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
+        <div className="relative aspect-[5/4] w-full overflow-hidden bg-sand/40">
+          <SkeletonImage
+            src="/images/diamond-light.png"
+            alt="Round brilliant diamond catching natural light"
+            fill
+            sizes="(min-width: 1024px) 44vw, 96vw"
+            className="object-cover"
+          />
+        </div>
+
+        <div>
+          <p className="text-[10px] uppercase tracking-[2.4px] text-muted">The Diamond Guide</p>
+          <h2 className="mt-2 font-serif text-3xl font-normal text-ink sm:text-4xl lg:text-[40px]">
+            Reading the light
+          </h2>
+          <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
+            Understand what gives a diamond its brilliance. Compare diamond origins, learn the four
+            Cs, and verify your grading report.
+          </p>
+
+          <div className="mt-6 divide-y divide-line border-y border-line">
+            {guideLinks.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="group flex items-center justify-between py-4 text-sm text-ink transition-colors hover:text-muted"
+              >
+                <span className="flex items-center gap-3 leading-none">
+                  <span className="flex size-6 shrink-0 items-center justify-center">
+                    <Icon name={item.icon} className="size-5 text-ink" />
+                  </span>
+                  <span>{item.label}</span>
+                </span>
+                <Icon
+                  name="arrowRight"
+                  className="size-4 text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink"
+                />
+              </Link>
+            ))}
+
+            <div className="py-4">
+              <div className="flex items-center justify-between text-sm text-ink">
+                <span className="flex items-center gap-3 leading-none">
+                  <span className="flex size-6 shrink-0 items-center justify-center">
+                    <Icon name="shield" className="size-5 text-ink" />
+                  </span>
+                  <span>Independent diamond verification</span>
+                </span>
+                <Icon name="arrowRight" className="size-4 text-muted" />
+              </div>
+              <div className="mt-3 grid grid-cols-1 gap-2.5 min-[400px]:grid-cols-2 sm:flex sm:flex-wrap sm:gap-3">
+                {reports.map((report) => (
+                  <a
+                    key={report.label}
+                    href={report.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center justify-center gap-2 border border-line bg-white px-5 text-xs text-ink transition-colors hover:border-ink sm:min-w-[168px]"
+                  >
+                    <span>{report.label}</span>
+                    <Icon name="external" className="size-3.5 text-muted" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
-      <ul className="space-y-3">
-        {cards.map(([icon, title, text]) => (
-          <li key={title} className="flex items-center gap-4 border border-line bg-white p-4 sm:p-5">
-            <Icon name={icon} className="size-6" />
-            <div>
-              <h3 className="text-sm text-ink sm:text-base">{title}</h3>
-              <p className="mt-0.5 text-xs text-muted">{text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

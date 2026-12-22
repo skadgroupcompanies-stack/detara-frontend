@@ -1,47 +1,155 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useState } from "react";
 import Icon from "@/components/ui/Icon";
+import SkeletonImage from "@/components/ui/SkeletonImage";
+
+const SLIDES = [
+  {
+    eyebrow: "The Kiss Collection",
+    title: "Made to be\nclose to you.",
+    description:
+      "Fine diamonds, considered design and pieces made to be worn for a lifetime.",
+    cta: "Explore the collection",
+    href: "/collections/kiss-collection",
+    image: "/images/hero.png",
+    alt: "Model wearing fine diamond jewellery from the DETARA Kiss Collection",
+  },
+  {
+    eyebrow: "Signature Rings",
+    title: "Crafted for\nevery chapter.",
+    description:
+      "Certified natural and lab-grown diamonds set in recycled 14K, 18K gold and 950 platinum.",
+    cta: "Explore rings",
+    href: "/collections/rings",
+    image: "/images/collection-rings.webp",
+    alt: "Model wearing a solitaire diamond engagement ring",
+  },
+  {
+    eyebrow: "Diamond Earrings",
+    title: "Light in every\nmovement.",
+    description:
+      "Sculptural huggies, drops and classic studs graded D–G colour and VVS clarity.",
+    cta: "Explore earrings",
+    href: "/collections/earrings",
+    image: "/images/collection-earrings.webp",
+    alt: "Model wearing diamond hoop and drop earrings",
+  },
+] as const;
+
+const AUTOPLAY_MS = 5500;
 
 export default function Hero() {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const current = SLIDES[index];
 
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const play = () => {
-      video.muted = true;
-      video.play().catch(() => {});
-    };
-
-    play();
-    document.addEventListener("visibilitychange", play);
-    window.addEventListener("pointerdown", play, { once: true });
-
-    return () => {
-      document.removeEventListener("visibilitychange", play);
-      window.removeEventListener("pointerdown", play);
-    };
-  }, []);
+  const nextSlide = () => setIndex((i) => (i + 1) % SLIDES.length);
 
   return (
-    <section className="relative h-[100svh] max-h-[960px] min-h-[560px] overflow-hidden bg-[#0f1a2b] font-serif">
-      <video ref={videoRef} className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[70%_top] md:object-top" poster="/images/hero.jpg" autoPlay muted loop playsInline preload="auto" disablePictureInPicture aria-hidden="true">
-        <source src="/videos/hero.mp4" type="video/mp4" />
-      </video>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/50" />
-      <div className="absolute inset-x-0 bottom-12 px-4 text-center text-white sm:bottom-16 md:bottom-20">
-        <h1 className="mx-auto max-w-2xl text-[26px] uppercase leading-[1.08] tracking-[0.08em] sm:text-3xl md:text-[50px]">
-          European Diamond Jewellery
-        </h1>
-        <Link
-          href="/collections/jewellery"
-          className="mt-4 inline-flex items-center gap-3 border border-white bg-black/30 px-7 py-2.5 text-base transition hover:bg-white hover:text-ink sm:mt-5 sm:gap-4 sm:px-10 sm:py-3 sm:text-xl md:text-2xl"
-        >
-          Shop Now <Icon name="arrowRight" className="size-4 sm:size-5" />
-        </Link>
+    <section
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocusCapture={() => setPaused(true)}
+      onBlurCapture={() => setPaused(false)}
+      className="relative mt-[57px] h-[calc(100svh-57px)] max-h-[840px] min-h-[520px] w-full overflow-hidden bg-dark lg:mt-[106px] lg:h-[calc(100svh-106px)]"
+    >
+      {/* Full-width smooth sliding editorial images */}
+      <div
+        className="absolute inset-0 flex h-full w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+        style={{ transform: `translateX(-${index * 100}%)` }}
+      >
+        {SLIDES.map((slide, i) => (
+          <div
+            key={slide.eyebrow}
+            aria-hidden={i !== index}
+            className="relative h-full w-full shrink-0 overflow-hidden"
+          >
+            <SkeletonImage
+              src={slide.image}
+              alt={slide.alt}
+              fill
+              priority={i === 0}
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* Subtle directional scrim for text legibility */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/30 to-transparent lg:bg-gradient-to-r lg:from-dark/80 lg:via-dark/35 lg:to-transparent"
+      />
+
+      {/* Editorial overlay aligned to site container */}
+      <div className="relative z-10 mx-auto flex h-full max-w-[1640px] flex-col justify-end px-4 pb-10 text-cream sm:px-8 sm:pb-14 lg:px-12 lg:pb-20 2xl:px-16">
+        <div className="max-w-2xl">
+          <p className="text-[11px] uppercase tracking-[2.4px] text-[#d9d5cd] sm:text-[13px] sm:tracking-[2.8px]">
+            {current.eyebrow}
+          </p>
+          <h1 className="mt-3 whitespace-pre-line font-serif text-[40px] font-normal leading-[1.06] tracking-[-0.01em] text-cream sm:mt-3.5 sm:text-6xl lg:mt-4 lg:text-[74px] xl:text-[82px] xl:leading-[88px]">
+            {current.title}
+          </h1>
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#ddd7cd] sm:mt-5 sm:text-lg">
+            {current.description}
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-5 sm:mt-8 sm:gap-7">
+            <Link
+              href={current.href}
+              className="group inline-flex h-12 items-center gap-3 bg-cream px-7 text-xs font-medium tracking-[0.8px] text-ink transition-colors hover:bg-white sm:h-[52px] sm:gap-3.5 sm:px-9 sm:text-sm"
+            >
+              <span>{current.cta}</span>
+              <Icon
+                name="arrowRight"
+                className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </Link>
+
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="Next hero collection"
+                className="text-xs tracking-[1.6px] text-[#d9d5cd] transition-colors hover:text-cream sm:text-sm"
+              >
+                0{index + 1} / 0{SLIDES.length}
+              </button>
+              <div className="flex items-center gap-2">
+                {SLIDES.map((s, i) => {
+                  const isActive = i === index;
+                  return (
+                    <button
+                      key={s.eyebrow}
+                      type="button"
+                      aria-label={`Show ${s.eyebrow}`}
+                      aria-pressed={isActive}
+                      onClick={() => setIndex(i)}
+                      className={`relative h-[2px] overflow-hidden bg-cream/30 transition-[width] duration-300 ${
+                        isActive ? "w-10" : "w-4 hover:bg-cream/55"
+                      }`}
+                    >
+                      {isActive && (
+                        <span
+                          key={index}
+                          onAnimationEnd={nextSlide}
+                          style={{
+                            animationDuration: `${AUTOPLAY_MS}ms`,
+                            animationPlayState: paused ? "paused" : "running",
+                          }}
+                          className="hero-progress block h-full w-full bg-cream"
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

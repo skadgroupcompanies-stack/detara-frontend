@@ -1,15 +1,42 @@
 @import "tailwindcss";
 
+:root {
+  --detara-color-background-page: #f9f7f4;
+  --detara-color-text-primary: #1a1918;
+  --detara-color-background-dark: #25231f;
+  --detara-color-background-soft: #efece6;
+  --detara-color-neutral-sand: #e6ded2;
+  --detara-color-background-white: #ffffff;
+  --detara-color-text-secondary: #66615b;
+  --detara-color-border-default: #d5d0c7;
+  --detara-color-status-success: #2f654a;
+  --detara-color-metal-yellow-gold: #b49c71;
+  --detara-color-metal-white-gold: #c5c8c7;
+  --detara-color-metal-rose-gold: #d9b19d;
+  --detara-color-metal-platinum: #e1dfda;
+  --detara-color-text-on-dark-muted: #d9d5cd;
+  --detara-color-text-editorial-muted: #ddd7cd;
+  --detara-color-border-on-dark: #7d7971;
+  --detara-color-border-on-dark-subtle: #69665e;
+  --detara-color-background-image-neutral: #efede8;
+  --detara-color-action-primary: #1a1918;
+  --detara-color-action-selected: #efece6;
+  --detara-color-overlay-backdrop: rgba(26, 25, 24, 0.45);
+}
+
 @theme inline {
-  --font-serif: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-serif: var(--font-libre-caslon), Georgia, serif;
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
   --color-cream: #f9f7f4;
-  --color-sand: #efeae2;
-  --color-line: #d8d1c7;
+  --color-dark: #25231f;
+  --color-soft: #efece6;
+  --color-sand: #e6ded2;
+  --color-image-neutral: #efede8;
+  --color-line: #d5d0c7;
   --color-ink: #1a1918;
-  --color-muted: #5c5852;
-  --color-forest: #3d5a45;
+  --color-muted: #66615b;
+  --color-forest: #2f654a;
 }
 
 @layer base {
@@ -27,10 +54,10 @@
   }
 }
 
-/* headings and hero use Instrument Sans; body uses DM Sans */
+/* headings and editorial display use Libre Caslon Display; body/controls use DM Sans */
 h1,
 h2 {
-  font-family: var(--font-instrument-sans), system-ui, sans-serif;
+  font-family: var(--font-libre-caslon), Georgia, serif;
 }
 
 @media (min-width: 1024px) {
@@ -63,7 +90,8 @@ h2 {
   .nf-float,
   .nf-orbit,
   .nf-sparkle,
-  .skeleton {
+  .skeleton,
+  .hero-progress {
     animation: none !important;
   }
 
@@ -167,6 +195,20 @@ h2 {
   background: linear-gradient(90deg, #efeae2 25%, #f7f4ef 50%, #efeae2 75%);
   background-size: 200% 100%;
   animation: skeletonShimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress {
+  transform-origin: left center;
+  animation: heroProgress linear forwards;
 }
 
 .range-slider-thumb::-webkit-slider-thumb {

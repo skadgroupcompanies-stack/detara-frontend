@@ -4,57 +4,35 @@ export function Skeleton({ className = "" }: { className?: string }) {
 
 export function HomeSkeleton() {
   return (
-    <main aria-busy="true" aria-label="Loading homepage">
-      {/* Hero */}
-      <div className="relative h-[100svh] max-h-[960px] min-h-[560px] w-full bg-sand/70">
-        <Skeleton className="h-full w-full" />
-        <div className="absolute inset-x-0 bottom-12 flex flex-col items-center gap-4 px-4 sm:bottom-16 md:bottom-20">
-          <Skeleton className="h-9 w-72 sm:h-12 sm:w-[460px]" />
-          <Skeleton className="h-11 w-40 sm:h-12 sm:w-48" />
-        </div>
+    <main aria-busy="true" aria-label="Loading homepage" className="bg-cream pt-[57px] lg:pt-[106px]">
+      {/* Full-width Hero */}
+      <div className="relative h-[calc(100svh-57px)] max-h-[840px] min-h-[520px] w-full bg-dark lg:h-[calc(100svh-106px)]">
+        <Skeleton className="h-full w-full opacity-20" />
       </div>
 
       {/* Trust bar */}
-      <div className="flex items-center justify-center gap-6 bg-sand px-4 py-4 sm:py-5">
-        {Array.from({ length: 4 }).map((_, i) => (
-          <Skeleton key={i} className="h-4 w-28" />
+      <div className="mx-auto grid max-w-[1400px] grid-cols-2 gap-4 border-b border-line px-4 py-5 sm:grid-cols-5 sm:px-8 lg:px-12">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Skeleton key={i} className="mx-auto h-7 w-28" />
         ))}
       </div>
 
-      {/* Collections showcase */}
-      <section className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 sm:py-16 lg:px-12">
-        <div className="flex flex-col items-center gap-3">
-          <Skeleton className="h-3 w-28" />
-          <Skeleton className="h-10 w-64 sm:w-80" />
-        </div>
-
-        <div className="mt-6 flex justify-center gap-6 border-b border-line pb-3">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Skeleton key={i} className="h-4 w-16 sm:w-24" />
+      {/* Category strip */}
+      <section className="mx-auto max-w-[1400px] px-4 py-12 sm:px-8 lg:px-12">
+        <Skeleton className="h-8 w-64" />
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Skeleton key={i} className="aspect-[4/3] w-full" />
           ))}
-        </div>
-
-        <div className="mt-6 grid gap-4 lg:grid-cols-[1.42fr_1fr]">
-          <Skeleton className="aspect-[16/10] w-full rounded-[6px] lg:aspect-auto lg:min-h-[460px]" />
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <Skeleton key={i} className="aspect-square w-full rounded-[6px]" />
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* New Arrivals */}
-      <section className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 lg:px-12">
-        <div className="mb-6 flex items-center justify-between">
-          <Skeleton className="h-9 w-48" />
-          <Skeleton className="h-5 w-24" />
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className={i === 2 ? "hidden sm:block" : ""}>
-              <Skeleton className="aspect-[4/5] w-full rounded-[8px]" />
-            </div>
+      {/* The jewellery edit */}
+      <section className="mx-auto max-w-[1400px] px-4 pb-12 sm:px-8 lg:px-12">
+        <Skeleton className="h-8 w-48" />
+        <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <Skeleton key={i} className="aspect-square w-full" />
           ))}
         </div>
       </section>

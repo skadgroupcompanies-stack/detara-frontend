@@ -4,119 +4,82 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import Icon from "@/components/ui/Icon";
-import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import { CURRENCIES, setCurrency, useCurrency } from "@/lib/currency";
 
-const shopLinks = [
-  { label: "Rings", href: "/collections/rings" },
-  { label: "Earrings", href: "/collections/earrings" },
-  { label: "Necklaces", href: "/collections/necklaces" },
-  { label: "Bracelets", href: "/collections/bracelets" },
-  { label: "Men’s Collection", href: "/collections/mens-collection" },
-  { label: "Kiss Collection", href: "/collections/kiss-collection" },
-  { label: "Custom Jewellery", href: "/custom-jewellery" },
-];
-
-const infoColumns = [
+const FOOTER_COLUMNS = [
   {
-    title: "Diamonds",
+    title: "SHOP",
     links: [
-      { label: "Natural Diamonds", href: "#" },
-      { label: "Lab-Grown Diamonds", href: "#" },
-      { label: "Diamond Education", href: "#" },
-      { label: "Diamond Guide", href: "#" },
-      { label: "Certification", href: "#" },
-      { label: "Our Standards", href: "#" },
+      { label: "Rings", href: "/collections/rings" },
+      { label: "Engagement Rings", href: "/collections/rings" },
+      { label: "Diamond Stud Earrings", href: "/collections/earrings" },
+      { label: "Earrings", href: "/collections/earrings" },
+      { label: "Tennis Bracelets", href: "/collections/bracelets" },
+      { label: "Bracelets", href: "/collections/bracelets" },
+      { label: "Diamond Bands", href: "/collections/rings" },
+      { label: "Diamond Pendants", href: "/collections/necklaces" },
+      { label: "Necklaces", href: "/collections/necklaces" },
+      { label: "Men's Jewellery", href: "/collections/jewellery" },
+      { label: "Men's Cufflinks", href: "/collections/jewellery" },
+      { label: "Custom Jewellery", href: "/custom-jewellery" },
     ],
   },
   {
-    title: "Client Care",
+    title: "DIAMONDS",
     links: [
-      { label: "Concierge", href: "#" },
-      { label: "Shipping & Delivery", href: "#" },
-      { label: "Returns & Exchanges", href: "#" },
-      { label: "Warranty", href: "#" },
-      { label: "Lifetime Service", href: "#" },
-      { label: "Jewellery Care", href: "#" },
-      { label: "FAQs", href: "#" },
+      { label: "Natural Diamonds", href: "/journal" },
+      { label: "Lab-Grown Diamonds", href: "/journal" },
+      { label: "Diamond Education", href: "/journal" },
+      { label: "Diamond Guide", href: "/journal" },
+      { label: "Certification", href: "/about" },
+      { label: "Our Standards", href: "/about" },
     ],
   },
   {
-    title: "House of DETARA",
+    title: "SERVICES",
+    links: [
+      { label: "Custom Jewellery", href: "/custom-jewellery" },
+      { label: "Concierge", href: "/contact" },
+      { label: "Shipping", href: "/contact" },
+      { label: "Returns", href: "/contact" },
+      { label: "Warranty", href: "/about" },
+      { label: "Lifetime Service", href: "/about" },
+      { label: "Jewellery Care", href: "/about" },
+      { label: "FAQs", href: "/contact" },
+    ],
+  },
+  {
+    title: "COMPANY",
     links: [
       { label: "About DETARA", href: "/about" },
-      { label: "The Journal", href: "/journal" },
-      { label: "Contact Us", href: "/contact" },
-      { label: "Bespoke Atelier", href: "/custom-jewellery" },
+      { label: "Journal", href: "/journal" },
+      { label: "Contact", href: "/contact" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Terms & Conditions", href: "/terms-and-conditions" },
+      { label: "Cookie Policy", href: "/privacy-policy#cookies" },
     ],
   },
-];
+] as const;
 
-const payments = [
+const PAYMENT_LOGOS = [
   { name: "Mastercard", src: "/images/logos/mastercard.svg" },
   { name: "Visa", src: "/images/logos/visa.svg" },
   { name: "PayPal", src: "/images/logos/paypal.svg" },
   { name: "Apple Pay", src: "/images/logos/apple-pay.svg" },
   { name: "Klarna", src: "/images/logos/klarna.svg" },
-];
+] as const;
 
-const couriers = [
-  { name: "DHL", src: "/images/logos/dhl.svg" },
+const COURIER_LOGOS = [
+  { name: "DHL Express", src: "/images/logos/dhl.svg" },
   { name: "UPS", src: "/images/logos/ups.svg" },
-  { name: "Brink's", src: "/images/logos/brinks.svg" },
+  { name: "Brinks", src: "/images/logos/brinks.svg" },
   { name: "PostNord", src: "/images/logos/postnord.svg" },
-];
-
-const legal = [
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms & Conditions", href: "/terms-and-conditions" },
-  { label: "Cookie Policy", href: "/privacy-policy#cookies" },
-];
-
-function Instagram() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" className="size-4" aria-hidden>
-      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
-    </svg>
-  );
-}
-
-function Facebook() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" className="size-4" aria-hidden>
-      <path d="M14 21v-8h2.8l.5-3.3H14V7.6c0-1 .5-1.7 1.8-1.7h1.6V3.1c-.4-.1-1.4-.2-2.3-.2-2.4 0-4.2 1.5-4.2 4.1v2.7H8V13h2.9v8" />
-    </svg>
-  );
-}
-
-const socials = [
-  { name: "Instagram", href: "https://www.instagram.com/detara.store/", Mark: Instagram },
-  { name: "Facebook", href: "https://www.facebook.com/detara.store/", Mark: Facebook },
-];
-
-function PartnerGroup({ title, items }: { title: string; items: { name: string; src: string }[] }) {
-  return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-      <p className="text-[10px] uppercase tracking-[2.5px] text-muted">{title}</p>
-      <ul className="flex flex-wrap gap-2">
-        {items.map((item) => (
-          <li key={item.name} className="relative h-8 w-12 overflow-hidden rounded border border-ink/10 bg-white">
-            <div className="absolute inset-1.5">
-              <Image src={item.src} alt={item.name} fill sizes="48px" className="object-contain" />
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-const headingClass = "text-[10px] uppercase tracking-[3px] text-muted";
+] as const;
 
 export default function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const currency = useCurrency();
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -126,156 +89,259 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-line bg-[#f4f1ea] px-4 pb-10 pt-14 text-ink sm:px-8 lg:px-12 lg:pt-16">
-      <div className="mx-auto max-w-[1320px]">
-        {/* Top brand + journal row */}
-        <div className="grid gap-10 border-b border-line pb-12 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="lg:col-span-5">
-            <Link href="/" aria-label="DETARA home" className="relative block h-9 w-40">
+    <footer className="bg-dark text-cream">
+      <div className="mx-auto max-w-[1640px] px-4 pb-8 pt-14 sm:px-8 sm:pt-16 lg:px-12 lg:pt-20 2xl:px-16">
+        {/* Top brand info + 4 link columns */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.35fr_1fr_1fr_1fr_1fr] lg:gap-10">
+          {/* Brand column */}
+          <div className="max-w-xs">
+            <Link href="/" className="inline-block">
               <Image
-                src="/images/logo-black.svg"
+                src="/images/logo-white.svg"
                 alt="DETARA"
-                fill
-                sizes="160px"
-                className="object-contain object-left"
+                width={120}
+                height={28}
+                className="h-6 w-auto"
               />
             </Link>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-ink/80">
-              Precision-crafted diamond jewellery. Natural and lab-grown diamonds, selected for brilliance and crafted with restraint.
+
+            <h2 className="mt-5 font-serif text-xl font-normal leading-snug text-cream sm:text-[22px]">
+              Precision-crafted diamond jewellery.
+            </h2>
+
+            <p className="mt-3 text-xs leading-relaxed text-[#d9d5cd]">
+              Natural and lab-grown diamonds, selected for brilliance and crafted
+              with restraint.
             </p>
-            <div className="mt-6 flex items-center gap-3">
-              {socials.map(({ name, href, Mark }) => (
+
+            <div className="mt-6 space-y-1.5 text-xs leading-relaxed text-[#d9d5cd]/90">
+              <p className="font-medium text-cream">DETARA LTD</p>
+              <p>Registered in England &amp; Wales</p>
+              <p>
                 <a
-                  key={name}
-                  href={href}
+                  href="mailto:hello@detara.store"
+                  className="transition-colors hover:text-cream"
+                >
+                  hello@detara.store
+                </a>
+              </p>
+              <p>
+                <a
+                  href="https://wa.me/442046148575"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={name}
-                  className="inline-flex items-center gap-2.5 border border-line bg-cream/70 px-4 py-2 text-xs text-ink transition-colors hover:border-ink hover:bg-ink hover:text-cream"
+                  className="transition-colors hover:text-cream"
                 >
-                  <Mark />
-                  <span>{name}</span>
+                  WhatsApp: +44 20 4614 8575
                 </a>
-              ))}
+              </p>
+              <p className="pt-1">Monday–Friday</p>
+              <p>9:00 AM – 6:00 PM UK Time</p>
             </div>
           </div>
 
-          <div className="lg:col-span-7 lg:pl-8">
-            <p className={headingClass}>The DETARA Journal</p>
-            <h2 className="mt-2.5 max-w-xl font-serif text-2xl leading-snug text-ink sm:text-3xl">
-              Private access to new collections, diamond education &amp; selected releases.
-            </h2>
+          {/* 4 navigation columns */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-4">
+            {FOOTER_COLUMNS.map((col) => (
+              <div key={col.title}>
+                <h3 className="text-[10px] font-medium uppercase tracking-[2px] text-[#b49c71]">
+                  {col.title}
+                </h3>
+                <div className="mt-2 h-px w-5 bg-[#b49c71]/70" />
+                <ul className="mt-4 space-y-2.5 text-xs">
+                  {col.links.map((item) => (
+                    <li key={item.label}>
+                      <Link
+                        href={item.href}
+                        className="text-cream/85 transition-colors hover:text-cream"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Journal newsletter + Follow DETARA */}
+        <div className="mt-14 grid grid-cols-1 gap-10 border-t border-[#69665e]/50 pt-10 lg:grid-cols-2 lg:gap-12">
+          <div>
+            <p className="text-[10px] font-medium uppercase tracking-[2px] text-[#b49c71]">
+              THE DETARA JOURNAL
+            </p>
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-[#d9d5cd]">
+              Private access to new collections, diamond education and selected
+              releases.
+            </p>
 
             {subscribed ? (
-              <p className="mt-5 border border-line bg-cream px-4 py-3 text-xs tracking-[0.4px] text-ink">
-                Thank you — you’re subscribed to The DETARA Journal.
+              <p className="mt-5 border border-[#69665e] bg-[#1a1918]/50 px-4 py-3 text-xs text-cream">
+                Thank you for subscribing to The DETARA Journal.
               </p>
             ) : (
-              <form onSubmit={handleSubscribe} className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <form
+                onSubmit={handleSubscribe}
+                className="mt-5 flex max-w-md items-stretch"
+              >
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   aria-label="Email address"
-                  placeholder="Enter your email address"
-                  className="min-w-0 flex-1 border border-line bg-cream px-4 py-3 text-xs tracking-[0.5px] text-ink placeholder:text-muted outline-none transition-colors focus:border-ink"
+                  placeholder="EMAIL ADDRESS"
+                  className="h-11 min-w-0 flex-1 border border-[#69665e] bg-cream px-3.5 text-[11px] tracking-[1.2px] text-ink placeholder:text-muted outline-none focus:border-cream sm:px-4"
                 />
                 <button
                   type="submit"
-                  className="group inline-flex shrink-0 items-center justify-center gap-2.5 bg-ink px-7 py-3 text-xs uppercase tracking-[2px] text-cream transition-colors hover:bg-ink/85"
+                  className="h-11 shrink-0 border border-l-0 border-cream bg-ink px-4 text-[11px] font-medium uppercase tracking-[2px] text-cream transition-colors hover:bg-cream hover:text-ink sm:px-6"
                 >
-                  Subscribe
-                  <Icon name="arrowRight" className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  SUBSCRIBE
                 </button>
               </form>
             )}
-            <p className="mt-2.5 text-[11px] text-muted">No spam. Unsubscribe anytime.</p>
-          </div>
-        </div>
 
-        {/* Middle navigation + concierge directory */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-line py-12 sm:grid-cols-3 lg:grid-cols-5 lg:gap-8">
-          <div>
-            <h3 className={headingClass}>Collections</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              {shopLinks.map((item) => (
-                <li key={item.label}>
-                  <Link href={item.href} className="text-ink/80 transition-colors hover:text-ink">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+            <p className="mt-2.5 text-[11px] text-[#d9d5cd]/75">
+              No spam. Unsubscribe anytime.
+            </p>
+          </div>
+
+          <div className="lg:justify-self-start">
+            <p className="text-[10px] font-medium uppercase tracking-[2px] text-[#b49c71]">
+              FOLLOW DETARA
+            </p>
+            <ul className="mt-4 space-y-3 text-xs">
+              <li>
+                <a
+                  href="https://www.instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 text-cream/85 transition-colors hover:text-cream"
+                >
+                  <Icon name="instagram" className="size-[18px] text-[#d9d5cd]" />
+                  <span>Instagram</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 text-cream/85 transition-colors hover:text-cream"
+                >
+                  <Icon name="facebook" className="size-[18px] text-[#d9d5cd]" />
+                  <span>Facebook</span>
+                </a>
+              </li>
             </ul>
           </div>
+        </div>
 
-          {infoColumns.map((col) => (
-            <div key={col.title}>
-              <h3 className={headingClass}>{col.title}</h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                {col.links.map((item) => (
-                  <li key={item.label}>
-                    <Link href={item.href} className="text-ink/80 transition-colors hover:text-ink">
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+        {/* Secure payment methods & courier partners */}
+        <div className="mt-10 divide-y divide-[#69665e]/50 border-t border-[#69665e]/50">
+          <div className="flex flex-col justify-between gap-4 py-5 sm:flex-row sm:items-center">
+            <p className="text-[10px] font-medium uppercase tracking-[2px] text-[#d9d5cd]/85">
+              SECURE PAYMENT METHODS
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {PAYMENT_LOGOS.map((item) => (
+                <div
+                  key={item.name}
+                  className="flex h-8 w-14 items-center justify-center bg-white px-2 py-1"
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.name}
+                    width={44}
+                    height={20}
+                    className="h-4 w-auto object-contain"
+                  />
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
 
-          <div className="col-span-2 sm:col-span-2 lg:col-span-1">
-            <h3 className={headingClass}>Concierge</h3>
-            <div className="mt-4 space-y-3 text-xs leading-5 text-muted">
-              <p className="text-ink">DETARA LTD · England &amp; Wales</p>
-              <a
-                href="mailto:hello@detara.store"
-                className="flex items-center gap-2.5 text-ink/85 transition-colors hover:text-ink"
-              >
-                <Icon name="mail" className="size-4 text-muted" />
-                <span className="break-all">hello@detara.store</span>
-              </a>
-              <a
-                href="https://wa.me/442046148575"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 text-ink/85 transition-colors hover:text-ink"
-              >
-                <WhatsAppIcon className="size-4 text-muted" />
-                <span>+44 20 4614 8575</span>
-              </a>
-              <div className="flex items-start gap-2.5 text-muted">
-                <Icon name="clock" className="mt-0.5 size-4 text-muted" />
-                <span>Mon–Fri, 9:00 AM – 6:00 PM UK Time</span>
-              </div>
+          <div className="flex flex-col justify-between gap-4 py-5 sm:flex-row sm:items-center">
+            <p className="text-[10px] font-medium uppercase tracking-[2px] text-[#d9d5cd]/85">
+              COURIER PARTNERS
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {COURIER_LOGOS.map((item) => (
+                <div
+                  key={item.name}
+                  className="flex h-8 w-14 items-center justify-center bg-white px-2 py-1"
+                >
+                  <Image
+                    src={item.src}
+                    alt={item.name}
+                    width={44}
+                    height={20}
+                    className="h-4 w-auto object-contain"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Payments & Couriers */}
-        <div className="flex flex-col gap-6 border-b border-line py-8 lg:flex-row lg:items-center lg:justify-between">
-          <PartnerGroup title="Secure Payments" items={payments} />
-          <PartnerGroup title="Insured Couriers" items={couriers} />
-        </div>
+        {/* Bottom legal & company details */}
+        <div className="flex flex-col justify-between gap-6 border-t border-[#69665e]/60 pt-6 text-[11px] text-[#d9d5cd]/85 lg:flex-row lg:items-end">
+          <div className="space-y-1 leading-relaxed">
+            <p>
+              &copy; 2026 DETARA LTD &middot; Registered in England &amp; Wales
+              &middot; Company No. 17362491
+            </p>
+            <p>
+              Registered Office: Unit A, 82 James Carter Road, Mildenhall,
+              United Kingdom, IP28 7DE
+            </p>
+            <p className="text-[#d9d5cd]/70">
+              Our journey in the diamond and jewellery business began in 2020.
+              DETARA was born in 2026.
+            </p>
+          </div>
 
-        {/* Legal bottom bar */}
-        <div className="flex flex-col justify-between gap-4 pt-8 text-[11px] leading-relaxed text-muted md:flex-row md:items-end">
-          <p>
-            <span className="text-ink">
-              © 2026 DETARA LTD · Registered in England &amp; Wales · Company No. 17362491
-            </span>
-            <br />
-            Registered Office: Unit A, 82 James Carter Road, Mildenhall, United Kingdom, IP28 7DE
-            <br />
-            Our journey in the diamond and jewellery business began in 2020. DETARA was born in 2026.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link
+              href="/privacy-policy"
+              className="transition-colors hover:text-cream"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms-and-conditions"
+              className="transition-colors hover:text-cream"
+            >
+              Terms &amp; Conditions
+            </Link>
+            <Link
+              href="/privacy-policy#cookies"
+              className="transition-colors hover:text-cream"
+            >
+              Cookie Policy
+            </Link>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-[11px] text-muted">
-            {legal.map((item) => (
-              <Link key={item.label} href={item.href} className="transition-colors hover:text-ink">
-                {item.label}
-              </Link>
-            ))}
+            <label className="inline-flex items-center gap-1.5 text-[11px] text-[#d9d5cd]/85">
+              <span>Currency:</span>
+              <select
+                aria-label="Select currency"
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value as typeof currency)}
+                className="cursor-pointer bg-transparent text-cream outline-none"
+              >
+                {CURRENCIES.map((c) => (
+                  <option
+                    key={c.code}
+                    value={c.code}
+                    className="bg-dark text-cream"
+                  >
+                    {c.label} {c.symbol}
+                  </option>
+                ))}
+              </select>
+            </label>
           </div>
         </div>
       </div>

@@ -1,64 +1,67 @@
-import Image from "next/image";
 import Link from "next/link";
-import Icon from "@/components/ui/Icon";
+import SkeletonImage from "@/components/ui/SkeletonImage";
 
 const steps = [
-  { text: "Choose Diamond", image: "/images/step-diamond.webp" },
-  { text: "Select Metal", image: "/images/step-metal.webp" },
-  { text: "Define Setting", image: "/images/step-setting.webp" },
-  { text: "Review Proposal", image: "/images/step-proposal.webp" },
-];
+  {
+    step: "STEP 1",
+    title: "Choose your diamond",
+    description: "Explore shapes, origin and carat weight.",
+    image: "/images/step-diamond.png",
+  },
+  {
+    step: "STEP 2",
+    title: "Select the metal",
+    description: "Choose white, yellow or rose gold.",
+    image: "/images/step-metal.png",
+  },
+  {
+    step: "STEP 3",
+    title: "Define the setting",
+    description: "Refine the proportions and design.",
+    image: "/images/step-setting.png",
+  },
+  {
+    step: "STEP 4",
+    title: "Review your proposal",
+    description: "Approve your personal design with our atelier.",
+    image: "/images/step-proposal.png",
+  },
+] as const;
 
 export default function BespokeSteps() {
   return (
-    <section className="border-y border-line px-4 py-12 text-center sm:py-16">
-      <p className="text-[11px] uppercase tracking-[2.5px] text-muted sm:text-xs">
-        Custom Jewellery
-      </p>
-      <h2 className="mt-2 font-serif text-3xl uppercase leading-none tracking-[-0.5px] sm:mt-3 sm:text-4xl md:text-[50px]">
-        Designed For You
-      </h2>
+    <section className="mx-auto max-w-[1640px] border-b border-line px-4 py-12 sm:px-8 sm:py-16 lg:px-12 2xl:px-16">
+      <div>
+        <h2 className="font-serif text-2xl font-normal text-ink sm:text-3xl lg:text-[34px]">
+          Your design, brought to life
+        </h2>
+        <p className="mt-1 text-xs text-muted sm:text-sm">
+          A simple path from first conversation to your finished jewellery.
+        </p>
+      </div>
 
-      <ol className="mx-auto mt-8 grid max-w-[1160px] grid-cols-2 gap-3 sm:mt-12 sm:gap-5 xl:flex xl:items-center xl:justify-center xl:gap-5">
-        {steps.map((step, i) => (
-          <li key={step.text} className="contents">
-            <div className="relative isolate flex min-h-[168px] w-full flex-col items-center justify-between overflow-hidden border border-line bg-white px-3 pb-4 pt-8 sm:h-[280px] sm:w-[235px] sm:shrink-0 sm:px-5 sm:pb-6 sm:pt-12">
-              <span
-                aria-hidden
-                className="pointer-events-none absolute left-3 top-2 -z-10 font-serif text-3xl leading-none text-ink/15 sm:left-4 sm:top-3 sm:text-5xl"
-              >
-                {i + 1}
-              </span>
-
-              <div className="relative h-[78px] w-full sm:h-[135px]">
-                <Image
-                  src={step.image}
-                  alt={step.text}
+      <ol className="mt-7 grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-4">
+        {steps.map((item) => (
+          <li key={item.step}>
+            <Link href="/custom-jewellery" className="block">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-image-neutral">
+                <SkeletonImage
+                  src={item.image}
+                  alt={item.title}
                   fill
-                  sizes="(min-width: 640px) 185px, 40vw"
-                  className="object-contain mix-blend-multiply"
+                  sizes="(min-width: 1024px) 23vw, 46vw"
+                  className="object-cover"
                 />
               </div>
-
-              <p className="mt-3 text-xs uppercase tracking-[1.2px] text-ink sm:mt-5 sm:text-sm sm:tracking-[1.4px]">
-                {step.text}
-              </p>
-            </div>
-
-            {i < steps.length - 1 && (
-              <Icon name="arrowRight" className="hidden size-6 text-ink/45 xl:block" />
-            )}
+              <p className="mt-3 text-[10px] uppercase tracking-[1.6px] text-muted">{item.step}</p>
+              <h3 className="mt-1 font-serif text-base font-normal text-ink sm:text-lg lg:text-xl">
+                {item.title}
+              </h3>
+              <p className="mt-1 text-xs leading-relaxed text-muted">{item.description}</p>
+            </Link>
           </li>
         ))}
       </ol>
-
-      <Link
-        href="/custom-jewellery"
-        className="group mt-8 inline-flex h-12 items-center gap-3 bg-ink px-7 text-xs uppercase tracking-[1.6px] text-cream transition-colors hover:bg-ink/85 sm:mt-12 sm:h-14 sm:px-9"
-      >
-        Start Bespoke Design
-        <Icon name="arrowRight" className="size-4 transition-transform group-hover:translate-x-1" />
-      </Link>
     </section>
   );
 }

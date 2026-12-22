@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
 import Icon from "@/components/ui/Icon";
 
 export type JournalSection = {
@@ -95,7 +94,7 @@ export default function JournalArticleList({ articles }: { articles: JournalArti
                   >
                     <span>{isOpen ? "Close" : "Read Guide"}</span>
                     {isOpen ? (
-                      <ChevronDown className="size-4 rotate-180" strokeWidth={1.5} aria-hidden="true" />
+                      <Icon name="chevronDown" className="size-4 rotate-180" />
                     ) : (
                       <Icon name="arrowRight" className="size-4" />
                     )}

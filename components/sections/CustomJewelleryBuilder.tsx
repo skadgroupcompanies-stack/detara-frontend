@@ -1,16 +1,7 @@
 "use client";
 
 import { useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  CheckCircle2,
-  ChevronDown,
-  Plus,
-  RotateCcw,
-  X,
-} from "lucide-react";
+import Icon from "@/components/ui/Icon";
 import type { FaqItem } from "@/data/categories";
 
 const STEPS = [
@@ -384,7 +375,7 @@ export function CustomBuilder() {
                   }`}
                 >
                   {isCompleted ? (
-                    <Check className="size-3.5" strokeWidth={2.2} aria-hidden="true" />
+                    <Icon name="check" className="size-3.5" />
                   ) : (
                     item.num
                   )}
@@ -421,7 +412,7 @@ export function CustomBuilder() {
 
       {submittedRef ? (
         <div className="border border-line bg-white px-6 py-12 text-center sm:px-10">
-          <CheckCircle2 className="mx-auto size-9 text-forest" strokeWidth={1.5} aria-hidden="true" />
+          <Icon name="checkCircle" className="mx-auto size-9 text-forest" />
           <p className="mt-4 text-[10px] uppercase tracking-[2px] text-muted">
             Reference {submittedRef}
           </p>
@@ -474,7 +465,7 @@ export function CustomBuilder() {
                           aria-hidden="true"
                           className="absolute right-3 top-3 flex size-5 items-center justify-center rounded-full bg-cream text-ink"
                         >
-                          <Check className="size-3" strokeWidth={2.4} />
+                          <Icon name="check" className="size-3" />
                         </span>
                       )}
                       <JewelryTypeIcon id={item.id} active={active} />
@@ -520,7 +511,7 @@ export function CustomBuilder() {
                             : "border-line bg-cream"
                         }`}
                       >
-                        {active && <Check className="size-3.5" strokeWidth={2.4} />}
+                        {active && <Icon name="check" className="size-3.5" />}
                       </span>
                       <div>
                         <p className="text-sm font-medium">{item.title}</p>
@@ -556,7 +547,7 @@ export function CustomBuilder() {
                   onClick={resetDesignChoices}
                   className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[1.5px] text-muted transition-colors hover:text-ink"
                 >
-                  <RotateCcw className="size-3" strokeWidth={1.6} aria-hidden="true" />
+                  <Icon name="reset" className="size-3" />
                   <span>Reset Choices</span>
                 </button>
               </div>
@@ -837,7 +828,7 @@ export function CustomBuilder() {
                   className="hidden"
                 />
                 <span className="flex size-10 items-center justify-center rounded-full border border-ink text-ink">
-                  <Plus className="size-5" strokeWidth={1.5} aria-hidden="true" />
+                  <Icon name="plus" className="size-5" />
                 </span>
                 <p className="mt-4 text-sm text-ink">
                   Drop files here or <span className="text-ink underline">click to browse</span>
@@ -861,7 +852,7 @@ export function CustomBuilder() {
                         onClick={() => setFiles((prev) => prev.filter((_, i) => i !== idx))}
                         className="ml-3 text-muted hover:text-ink"
                       >
-                        <X className="size-3.5" strokeWidth={1.6} aria-hidden="true" />
+                        <Icon name="close" className="size-3.5" />
                       </button>
                     </li>
                   ))}
@@ -1078,19 +1069,19 @@ export function CustomBuilder() {
                 </p>
                 <ul className="mt-3 space-y-2 text-xs text-ink">
                   <li className="flex items-center gap-2">
-                    <Check className="size-3.5 text-forest" strokeWidth={2} aria-hidden="true" />
+                    <Icon name="check" className="size-3.5 text-forest" />
                     <span>A DETARA specialist will review your request within 24 hours</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="size-3.5 text-forest" strokeWidth={2} aria-hidden="true" />
+                    <Icon name="check" className="size-3.5 text-forest" />
                     <span>You will receive a confirmation email with your reference number</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="size-3.5 text-forest" strokeWidth={2} aria-hidden="true" />
+                    <Icon name="check" className="size-3.5 text-forest" />
                     <span>We will contact you via your preferred method to begin the consultation</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="size-3.5 text-forest" strokeWidth={2} aria-hidden="true" />
+                    <Icon name="check" className="size-3.5 text-forest" />
                     <span>No payment is required at this stage</span>
                   </li>
                 </ul>
@@ -1106,7 +1097,7 @@ export function CustomBuilder() {
               disabled={step === 1}
               className="inline-flex items-center gap-2 text-xs uppercase tracking-[1.6px] text-muted transition-colors hover:text-ink disabled:pointer-events-none disabled:opacity-35"
             >
-              <ArrowLeft className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+              <Icon name="arrowLeft" className="size-3.5" />
               <span>Back</span>
             </button>
 
@@ -1117,7 +1108,7 @@ export function CustomBuilder() {
                 className="inline-flex items-center gap-2 bg-ink px-7 py-3 text-xs uppercase tracking-[1.8px] text-cream transition-colors hover:bg-ink/85"
               >
                 <span>Continue</span>
-                <ArrowRight className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <Icon name="arrowRight" className="size-3.5" />
               </button>
             )}
 
@@ -1128,7 +1119,7 @@ export function CustomBuilder() {
                 className="inline-flex items-center gap-2 bg-ink px-7 py-3 text-xs uppercase tracking-[1.8px] text-cream transition-colors hover:bg-ink/85"
               >
                 <span>Continue</span>
-                <ArrowRight className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <Icon name="arrowRight" className="size-3.5" />
               </button>
             )}
 
@@ -1139,7 +1130,7 @@ export function CustomBuilder() {
                 className="inline-flex items-center gap-2 bg-ink px-7 py-3 text-xs uppercase tracking-[1.8px] text-cream transition-colors hover:bg-ink/85"
               >
                 <span>Submit Custom Request</span>
-                <ArrowRight className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <Icon name="arrowRight" className="size-3.5" />
               </button>
             )}
           </div>
@@ -1165,12 +1156,11 @@ export function CustomFaqList({ faqs }: { faqs: FaqItem[] }) {
               className="flex w-full items-center justify-between py-5 text-left text-sm text-ink transition-colors hover:text-muted sm:text-base"
             >
               <span>{item.question}</span>
-              <ChevronDown
-                className={`size-4 shrink-0 text-muted transition-transform duration-300 ${
+              <Icon
+                name="chevronDown"
+                className={`size-4 text-muted transition-transform duration-300 ${
                   isOpen ? "rotate-180" : ""
                 }`}
-                strokeWidth={1.5}
-                aria-hidden="true"
               />
             </button>
             <div

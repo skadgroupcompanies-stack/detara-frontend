@@ -32,7 +32,7 @@ export default async function CategoryPage({
   if (!data) notFound();
 
   return (
-    <main className="bg-cream pt-20 sm:pt-24 lg:pt-44">
+    <main className="bg-cream pt-[57px] lg:pt-[106px]">
       <CategoryCatalog key={data.slug} category={data} />
     </main>
   );

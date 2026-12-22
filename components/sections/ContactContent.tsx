@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, Clock, Mail } from "lucide-react";
+import Icon from "@/components/ui/Icon";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import type { FaqItem } from "@/data/categories";
 
@@ -67,7 +67,7 @@ export default function ContactContent({ faqs }: { faqs: FaqItem[] }) {
             className="mt-6 inline-flex items-center justify-center gap-2 border border-ink bg-ink px-5 py-3 text-xs uppercase tracking-[1.6px] text-cream transition-colors hover:bg-ink/85"
           >
             <span>Open WhatsApp</span>
-            <ArrowUpRight className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+            <Icon name="external" className="size-3.5" />
           </a>
         </div>
 
@@ -75,7 +75,7 @@ export default function ContactContent({ faqs }: { faqs: FaqItem[] }) {
         <div className="flex flex-col justify-between border border-line bg-white p-6 sm:p-8">
           <div>
             <span className="inline-flex size-10 items-center justify-center rounded-sm border border-line bg-cream text-ink">
-              <Mail className="size-5" strokeWidth={1.5} aria-hidden="true" />
+              <Icon name="mail" className="size-5" />
             </span>
             <h2 className="mt-5 font-serif text-2xl font-normal text-ink">Email Support</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -94,7 +94,7 @@ export default function ContactContent({ faqs }: { faqs: FaqItem[] }) {
             className="mt-6 inline-flex items-center justify-center gap-2 border border-line bg-cream px-5 py-3 text-xs uppercase tracking-[1.6px] text-ink transition-colors hover:border-ink"
           >
             <span>Send Email</span>
-            <ArrowUpRight className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
+            <Icon name="external" className="size-3.5" />
           </a>
         </div>
 
@@ -102,7 +102,7 @@ export default function ContactContent({ faqs }: { faqs: FaqItem[] }) {
         <div className="flex flex-col justify-between border border-line bg-white p-6 sm:p-8">
           <div>
             <span className="inline-flex size-10 items-center justify-center rounded-sm border border-line bg-cream text-ink">
-              <Clock className="size-5" strokeWidth={1.5} aria-hidden="true" />
+              <Icon name="clock" className="size-5" />
             </span>
             <h2 className="mt-5 font-serif text-2xl font-normal text-ink">Business Hours</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -155,7 +155,7 @@ export default function ContactContent({ faqs }: { faqs: FaqItem[] }) {
         <div>
           {submittedName ? (
             <div className="flex h-full flex-col items-start justify-center border border-line bg-cream/60 p-6 sm:p-8">
-              <CheckCircle2 className="size-7 text-forest" strokeWidth={1.5} aria-hidden="true" />
+              <Icon name="checkCircle" className="size-7 text-forest" />
               <h3 className="mt-4 font-serif text-2xl font-normal text-ink">
                 Thank you, {submittedName}
               </h3>
@@ -274,10 +274,9 @@ export default function ContactContent({ faqs }: { faqs: FaqItem[] }) {
                 className="group inline-flex w-full items-center justify-center gap-2.5 bg-ink px-7 py-3.5 text-xs uppercase tracking-[2px] text-cream transition-colors hover:bg-ink/85 sm:w-auto"
               >
                 <span>Send Message</span>
-                <ArrowRight
+                <Icon
+                  name="arrowRight"
                   className="size-4 transition-transform duration-200 group-hover:translate-x-1"
-                  strokeWidth={1.5}
-                  aria-hidden="true"
                 />
               </button>
             </form>
@@ -314,12 +313,11 @@ export default function ContactContent({ faqs }: { faqs: FaqItem[] }) {
                   className="flex w-full items-center justify-between py-5 text-left text-sm text-ink transition-colors hover:text-muted sm:text-base"
                 >
                   <span>{item.question}</span>
-                  <ChevronDown
-                    className={`size-4 shrink-0 text-muted transition-transform duration-300 ${
+                  <Icon
+                    name="chevronDown"
+                    className={`size-4 text-muted transition-transform duration-300 ${
                       isOpen ? "rotate-180" : ""
                     }`}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
                   />
                 </button>
                 <div
