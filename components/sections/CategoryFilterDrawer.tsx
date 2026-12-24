@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { GemstoneType, MetalType, SubcategoryFilter } from "@/data/categories";
+import type { GemstoneType, SubcategoryFilter } from "@/data/categories";
 import Icon from "@/components/ui/Icon";
 import { formatPrice, useCurrency } from "@/lib/currency";
 
-const METALS: MetalType[] = ["Yellow Gold", "White Gold", "Rose Gold", "Silver", "Platinum"];
 const GEMSTONES: GemstoneType[] = ["Natural Diamond", "Lab Diamond"];
 
-type SectionKey = "style" | "metal" | "gemstone" | "price";
+type SectionKey = "style" | "gemstone" | "price";
 
 function Chevron({ open }: { open: boolean }) {
   return (
@@ -114,8 +113,6 @@ export default function CategoryFilterDrawer({
   subcategories,
   selectedSubs,
   onToggleSub,
-  selectedMetals,
-  onToggleMetal,
   selectedGemstones,
   onToggleGemstone,
   minBound,
@@ -132,8 +129,6 @@ export default function CategoryFilterDrawer({
   subcategories: SubcategoryFilter[];
   selectedSubs: string[];
   onToggleSub: (id: string) => void;
-  selectedMetals: MetalType[];
-  onToggleMetal: (metal: MetalType) => void;
   selectedGemstones: GemstoneType[];
   onToggleGemstone: (gemstone: GemstoneType) => void;
   minBound: number;
@@ -146,7 +141,6 @@ export default function CategoryFilterDrawer({
 }) {
   const [expanded, setExpanded] = useState<Record<SectionKey, boolean>>({
     style: true,
-    metal: true,
     gemstone: true,
     price: true,
   });
@@ -227,19 +221,6 @@ export default function CategoryFilterDrawer({
                   label={sub.label}
                   checked={selectedSubs.includes(sub.id)}
                   onToggle={() => onToggleSub(sub.id)}
-                />
-              ))}
-            </div>
-          </AccordionSection>
-
-          <AccordionSection title="Metal" open={expanded.metal} onToggle={() => toggleSection("metal")}>
-            <div className="space-y-3 pt-4">
-              {METALS.map((metal) => (
-                <FilterCheckbox
-                  key={metal}
-                  label={metal}
-                  checked={selectedMetals.includes(metal)}
-                  onToggle={() => onToggleMetal(metal)}
                 />
               ))}
             </div>

@@ -7,7 +7,6 @@ import type {
   CategoryData,
   CategoryProduct,
   GemstoneType,
-  MetalType,
 } from "@/data/categories";
 import CategoryFilterDrawer from "@/components/sections/CategoryFilterDrawer";
 import Support from "@/components/sections/Support";
@@ -157,7 +156,6 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
   }, [category.products]);
 
   const [selectedSubs, setSelectedSubs] = useState<string[]>([]);
-  const [selectedMetals, setSelectedMetals] = useState<MetalType[]>([]);
   const [selectedGemstones, setSelectedGemstones] = useState<GemstoneType[]>([]);
   const [priceMin, setPriceMin] = useState(minBound);
   const [priceMax, setPriceMax] = useState(maxBound);
@@ -170,9 +168,6 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
   const filteredProducts = useMemo(() => {
     const list = category.products.filter((item) => {
       if (selectedSubs.length > 0 && !selectedSubs.includes(item.subcategory)) return false;
-      if (selectedMetals.length > 0 && !selectedMetals.some((m) => item.metals.includes(m))) {
-        return false;
-      }
       if (selectedGemstones.length > 0 && !selectedGemstones.includes(item.gemstone)) {
         return false;
       }
@@ -188,7 +183,7 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
     }
     if (sortBy === "best-sellers") sorted.sort((a, b) => a.bestSellerRank - b.bestSellerRank);
     return sorted;
-  }, [category.products, selectedSubs, selectedMetals, selectedGemstones, priceMin, priceMax, sortBy]);
+  }, [category.products, selectedSubs, selectedGemstones, priceMin, priceMax, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PER_PAGE));
   const currentPage = Math.min(page, totalPages);
@@ -197,14 +192,12 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
 
   const hasActiveFilters =
     selectedSubs.length > 0 ||
-    selectedMetals.length > 0 ||
     selectedGemstones.length > 0 ||
     priceMin > minBound ||
     priceMax < maxBound;
 
   const clearFilters = () => {
     setSelectedSubs([]);
-    setSelectedMetals([]);
     setSelectedGemstones([]);
     setPriceMin(minBound);
     setPriceMax(maxBound);
@@ -214,13 +207,6 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
   const toggleSub = (id: string) => {
     setSelectedSubs((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-    setPage(1);
-  };
-
-  const toggleMetal = (metal: MetalType) => {
-    setSelectedMetals((prev) =>
-      prev.includes(metal) ? prev.filter((m) => m !== metal) : [...prev, metal]
     );
     setPage(1);
   };
@@ -644,8 +630,6 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
         subcategories={category.filterStyles ?? category.subcategories}
         selectedSubs={selectedSubs}
         onToggleSub={toggleSub}
-        selectedMetals={selectedMetals}
-        onToggleMetal={toggleMetal}
         selectedGemstones={selectedGemstones}
         onToggleGemstone={toggleGemstone}
         minBound={minBound}
