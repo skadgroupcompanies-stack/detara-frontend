@@ -41,7 +41,7 @@ function CatalogProductCard({ product }: { product: CategoryProduct }) {
 
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-square w-full overflow-hidden border border-transparent bg-image-neutral transition-colors duration-300 group-hover:border-ink/60">
+      <div className="relative aspect-square w-full overflow-hidden border border-transparent bg-white transition-colors duration-300 group-hover:border-ink">
         {product.isNew && (
           <span className="absolute left-2.5 top-2.5 z-10 bg-ink px-2 py-0.5 text-[9px] uppercase tracking-[1px] text-cream">
             New
@@ -312,7 +312,7 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
                     href={sub.href ?? "/collections/jewellery"}
                     className="group block w-[112px] shrink-0 sm:w-[140px] lg:w-auto"
                   >
-                    <div className="relative aspect-[5/4] w-full overflow-hidden border border-transparent bg-image-neutral transition-colors duration-300 group-hover:border-ink/40 group-hover:bg-soft">
+                    <div className="relative aspect-[5/4] w-full overflow-hidden border border-transparent bg-white transition-colors duration-300 group-hover:border-ink">
                       <SkeletonImage
                         src={sub.image}
                         alt={sub.label}
@@ -379,10 +379,10 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
                     className="group block w-[132px] shrink-0 text-left sm:w-[164px] lg:w-auto"
                   >
                     <div
-                      className={`relative aspect-square w-full overflow-hidden border bg-image-neutral transition-colors duration-300 ${
+                      className={`relative aspect-square w-full overflow-hidden border bg-white transition-colors duration-300 ${
                         active
-                          ? "border-ink bg-soft"
-                          : "border-transparent group-hover:border-ink/40 group-hover:bg-soft"
+                          ? "border-ink"
+                          : "border-transparent group-hover:border-ink"
                       }`}
                     >
                       <SkeletonImage
@@ -393,12 +393,8 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
                         className="object-contain p-2.5 mix-blend-multiply sm:p-3.5"
                       />
                     </div>
-                    <span className="mt-2 flex items-center justify-between text-xs font-medium text-ink sm:mt-2.5">
-                      <span className="truncate">{sub.label}</span>
-                      <Icon
-                        name="arrowRight"
-                        className="size-3.5 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink"
-                      />
+                    <span className="mt-2 block truncate text-xs font-medium text-ink sm:mt-2.5">
+                      {sub.label}
                     </span>
                   </button>
                 );
@@ -614,7 +610,7 @@ export default function CategoryCatalog({ category }: { category: CategoryData }
               <div className="mt-5 grid grid-cols-3 gap-2.5 sm:mt-6 sm:gap-5">
                 {exploreMore.map((item) => (
                   <Link key={item.slug} href={item.href} className="group block">
-                    <div className="relative aspect-[5/4] w-full overflow-hidden border border-transparent bg-image-neutral transition-colors duration-300 group-hover:border-ink/40 group-hover:bg-soft sm:aspect-[16/9]">
+                    <div className="relative aspect-[5/4] w-full overflow-hidden border border-transparent bg-white transition-colors duration-300 group-hover:border-ink sm:aspect-[16/9]">
                       <SkeletonImage
                         src={item.image}
                         alt={item.label}

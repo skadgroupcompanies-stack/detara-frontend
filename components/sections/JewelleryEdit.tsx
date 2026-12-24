@@ -146,7 +146,7 @@ function EditCard({ item }: { item: EditItem }) {
 
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-square w-full overflow-hidden border border-line/50 bg-image-neutral transition-colors duration-300 group-hover:border-ink">
+      <div className="relative aspect-square w-full overflow-hidden border border-transparent bg-white transition-colors duration-300 group-hover:border-ink">
         <button
           type="button"
           onClick={() => setSaved((s) => !s)}

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import TrustBar from "@/components/sections/TrustBar";
 import Icon from "@/components/ui/Icon";
 import SkeletonImage from "@/components/ui/SkeletonImage";
@@ -34,7 +34,7 @@ function RelatedCard({
 
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-square w-full overflow-hidden border border-transparent bg-image-neutral transition-colors duration-300 group-hover:border-ink/60">
+      <div className="relative aspect-square w-full overflow-hidden border border-transparent bg-white transition-colors duration-300 group-hover:border-ink">
         <button
           type="button"
           onClick={() => setSaved((s) => !s)}
@@ -100,7 +100,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
   const [assistanceNotice, setAssistanceNotice] = useState<string | null>(null);
   const [detailTab, setDetailTab] = useState<DetailTab>("specs");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [galleryOpen, setGalleryOpen] = useState(false);
+  const [previewIndex, setPreviewIndex] = useState<number | null>(null);
 
   const isNecklace =
     product.categorySlug === "necklaces" ||
@@ -116,7 +116,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
     !isBracelet &&
     (product.categorySlug === "rings" ||
       product.categorySlug === "kiss-collection" ||
-      product.subcategoryLabel.toLowerCase().includes("ring"));
+      /\brings?\b/i.test(product.subcategoryLabel));
 
   const selectedMetal = useMemo(
     () => METAL_OPTIONS.find((m) => m.id === selectedMetalId) ?? METAL_OPTIONS[0],
@@ -149,6 +149,23 @@ export default function SingleProductView({ product }: { product: ProductDetail 
     [product.images]
   );
 
+  useEffect(() => {
+    if (previewIndex === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreviewIndex(null);
+      if (e.key === "ArrowRight") {
+        setPreviewIndex((i) => (i === null ? null : (i + 1) % galleryImages.length));
+      }
+      if (e.key === "ArrowLeft") {
+        setPreviewIndex((i) =>
+          i === null ? null : (i - 1 + galleryImages.length) % galleryImages.length
+        );
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [previewIndex, galleryImages.length]);
+
   const productFaqs = useMemo(
     () => [
       {
@@ -163,7 +180,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
 
   return (
     <div className="bg-cream">
-      <div className="mx-auto max-w-[1640px] px-4 pb-12 sm:px-8 sm:pb-16 lg:px-12 2xl:px-16">
+      <div className="mx-auto max-w-[1640px] px-4 pb-8 sm:px-8 sm:pb-12 lg:px-12 2xl:px-16">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="pt-5 text-[11px] text-muted sm:pt-6">
           <ol className="flex flex-wrap items-center gap-1.5">
@@ -198,8 +215,8 @@ export default function SingleProductView({ product }: { product: ProductDetail 
 
         {/* Main 2-column PDP Hero */}
         <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-[1.18fr_0.82fr] lg:items-start lg:gap-12">
-          {/* Left: 2x2 Gallery */}
-          <div>
+          {/* Left: Sticky 2x2 Gallery */}
+          <div className="lg:sticky lg:top-28">
             <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
               {galleryImages.map((src, idx) => {
                 const isEditorial = idx === 1 || idx === 3;
@@ -207,9 +224,9 @@ export default function SingleProductView({ product }: { product: ProductDetail 
                   <button
                     key={`${src}-${idx}`}
                     type="button"
-                    onClick={() => setGalleryOpen(true)}
-                    aria-label={`View ${product.name} image ${idx + 1}`}
-                    className="group relative aspect-square overflow-hidden bg-image-neutral text-left"
+                    onClick={() => setPreviewIndex(idx)}
+                    aria-label={`Preview ${product.name} image ${idx + 1}`}
+                    className="group relative aspect-square overflow-hidden border border-transparent bg-white text-left transition-colors duration-300 hover:border-ink/60"
                   >
                     <SkeletonImage
                       src={src}
@@ -232,7 +249,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
               <span>Shown in {selectedMetal.label.toLowerCase()}</span>
               <button
                 type="button"
-                onClick={() => setGalleryOpen(true)}
+                onClick={() => setPreviewIndex(0)}
                 className="inline-flex items-center gap-1 text-ink transition-opacity hover:opacity-75"
               >
                 <span>View full gallery</span>
@@ -242,7 +259,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
           </div>
 
           {/* Right: Configurator */}
-          <div className="lg:sticky lg:top-28">
+          <div>
             <p className="text-[10px] uppercase tracking-[2px] text-muted">
               {isNecklace
                 ? "NECKLACES & PENDANTS"
@@ -770,7 +787,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
               href={col.href}
               className="group block w-[132px] shrink-0 sm:w-[164px] lg:w-auto"
             >
-              <div className="relative aspect-[5/4] w-full overflow-hidden border border-transparent bg-image-neutral transition-colors duration-300 group-hover:border-ink/40 group-hover:bg-soft">
+              <div className="relative aspect-[5/4] w-full overflow-hidden border border-transparent bg-white transition-colors duration-300 group-hover:border-ink">
                 <SkeletonImage
                   src={col.image}
                   alt={col.label}
@@ -837,46 +854,100 @@ export default function SingleProductView({ product }: { product: ProductDetail 
         </div>
       </section>
 
-      {/* Lightbox Modal for Full Gallery */}
-      {galleryOpen && (
+      {/* Private Single-Image Preview Lightbox */}
+      {previewIndex !== null && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 p-4 sm:p-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/85 p-4 sm:p-8"
           role="dialog"
           aria-modal="true"
-          aria-label={`${product.name} full gallery`}
-          onClick={() => setGalleryOpen(false)}
+          aria-label={`${product.name} image ${previewIndex + 1} preview`}
+          onClick={() => setPreviewIndex(null)}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto bg-cream p-4 sm:p-6"
+            className="relative flex w-full max-w-3xl flex-col bg-cream p-4 sm:p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-line pb-3">
-              <p className="font-serif text-lg text-ink">{product.name}</p>
+              <div>
+                <p className="font-serif text-lg text-ink">{product.name}</p>
+                <p className="text-[11px] text-muted">
+                  0{previewIndex + 1} / 0{galleryImages.length}
+                </p>
+              </div>
               <button
                 type="button"
-                onClick={() => setGalleryOpen(false)}
-                aria-label="Close gallery"
-                className="p-1 text-ink transition-opacity hover:opacity-70"
+                onClick={() => setPreviewIndex(null)}
+                aria-label="Close preview"
+                className="p-1.5 text-ink transition-opacity hover:opacity-70"
               >
                 <Icon name="close" className="size-5" />
               </button>
             </div>
-            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {galleryImages.map((src, idx) => (
-                <div key={`modal-${src}-${idx}`} className="relative aspect-square bg-image-neutral">
-                  <SkeletonImage
-                    src={src}
-                    alt={`${product.name} gallery ${idx + 1}`}
-                    fill
-                    sizes="(min-width: 640px) 42vw, 92vw"
-                    className={
-                      idx === 1 || idx === 3
-                        ? "object-cover object-center"
-                        : "object-contain p-4 mix-blend-multiply"
-                    }
-                  />
-                </div>
-              ))}
+
+            <div className="relative mt-4 aspect-square max-h-[68vh] w-full bg-white">
+              <SkeletonImage
+                key={`preview-${previewIndex}`}
+                src={galleryImages[previewIndex]}
+                alt={`${product.name} preview ${previewIndex + 1}`}
+                fill
+                sizes="(min-width: 768px) 680px, 92vw"
+                className={
+                  previewIndex === 1 || previewIndex === 3
+                    ? "object-cover object-center"
+                    : "object-contain p-6 mix-blend-multiply sm:p-10"
+                }
+              />
+
+              <button
+                type="button"
+                onClick={() =>
+                  setPreviewIndex(
+                    (previewIndex - 1 + galleryImages.length) % galleryImages.length
+                  )
+                }
+                aria-label="Previous image"
+                className="absolute left-3 top-1/2 grid size-10 -translate-y-1/2 place-items-center border border-line bg-white/90 text-ink transition-colors hover:border-ink hover:bg-white"
+              >
+                <Icon name="arrowLeft" className="size-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setPreviewIndex((previewIndex + 1) % galleryImages.length)}
+                aria-label="Next image"
+                className="absolute right-3 top-1/2 grid size-10 -translate-y-1/2 place-items-center border border-line bg-white/90 text-ink transition-colors hover:border-ink hover:bg-white"
+              >
+                <Icon name="arrowRight" className="size-4" />
+              </button>
+            </div>
+
+            <div className="mt-3 grid grid-cols-4 gap-2.5">
+              {galleryImages.map((src, idx) => {
+                const active = idx === previewIndex;
+                return (
+                  <button
+                    key={`thumb-${src}-${idx}`}
+                    type="button"
+                    onClick={() => setPreviewIndex(idx)}
+                    aria-label={`Select image ${idx + 1}`}
+                    className={`relative aspect-square overflow-hidden border bg-white transition-colors ${
+                      active ? "border-ink" : "border-line/60 opacity-70 hover:opacity-100"
+                    }`}
+                  >
+                    <SkeletonImage
+                      src={src}
+                      alt={`${product.name} thumbnail ${idx + 1}`}
+                      fill
+                      sizes="120px"
+                      className={
+                        idx === 1 || idx === 3
+                          ? "object-cover object-center"
+                          : "object-contain p-2 mix-blend-multiply"
+                      }
+                    />
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

@@ -41,7 +41,7 @@ export default function CategoryStrip() {
             href={cat.href}
             className="group block"
           >
-            <div className="relative aspect-[5/4] w-full overflow-hidden border border-transparent bg-image-neutral transition-colors duration-300 group-hover:border-ink/40 group-hover:bg-soft">
+            <div className="relative aspect-[5/4] w-full overflow-hidden border border-transparent bg-white transition-colors duration-300 group-hover:border-ink">
               <SkeletonImage
                 src={cat.image}
                 alt={cat.label}
