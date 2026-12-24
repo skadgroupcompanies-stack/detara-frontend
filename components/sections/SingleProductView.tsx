@@ -34,7 +34,7 @@ function RelatedCard({
 
   return (
     <article className="group flex flex-col">
-      <div className="relative aspect-square w-full overflow-hidden border border-transparent bg-white transition-colors duration-300 group-hover:border-ink">
+      <div className="relative aspect-square w-full overflow-hidden border border-transparent bg-[#f9f9f9] transition-colors duration-300 group-hover:border-ink">
         <button
           type="button"
           onClick={() => setSaved((s) => !s)}
@@ -226,7 +226,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
                     type="button"
                     onClick={() => setPreviewIndex(idx)}
                     aria-label={`Preview ${product.name} image ${idx + 1}`}
-                    className="group relative aspect-square overflow-hidden border border-transparent bg-white text-left transition-colors duration-300 hover:border-ink/60"
+                    className="group relative aspect-square overflow-hidden border border-transparent bg-[#f9f9f9] text-left transition-colors duration-300 hover:border-ink/60"
                   >
                     <SkeletonImage
                       src={src}
@@ -787,7 +787,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
               href={col.href}
               className="group block w-[132px] shrink-0 sm:w-[164px] lg:w-auto"
             >
-              <div className="relative aspect-[5/4] w-full overflow-hidden border border-transparent bg-white transition-colors duration-300 group-hover:border-ink">
+              <div className="relative aspect-[5/4] w-full overflow-hidden border border-transparent bg-[#f9f9f9] transition-colors duration-300 group-hover:border-ink">
                 <SkeletonImage
                   src={col.image}
                   alt={col.label}
@@ -884,7 +884,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
               </button>
             </div>
 
-            <div className="relative mt-4 aspect-square max-h-[68vh] w-full bg-white">
+            <div className="relative mt-4 aspect-square max-h-[68vh] w-full bg-[#f9f9f9]">
               <SkeletonImage
                 key={`preview-${previewIndex}`}
                 src={galleryImages[previewIndex]}
@@ -930,7 +930,7 @@ export default function SingleProductView({ product }: { product: ProductDetail 
                     type="button"
                     onClick={() => setPreviewIndex(idx)}
                     aria-label={`Select image ${idx + 1}`}
-                    className={`relative aspect-square overflow-hidden border bg-white transition-colors ${
+                    className={`relative aspect-square overflow-hidden border bg-[#f9f9f9] transition-colors ${
                       active ? "border-ink" : "border-line/60 opacity-70 hover:opacity-100"
                     }`}
                   >
